@@ -11,3 +11,8 @@
 ![3种模式之间的关系示意图](http://www.dzsc.com/news/uploadfile/2011525141834429.jpg)
 
 [http://wiki.dzsc.com/info/7313.html](vi的3种模式)
+
+> 你好
+
+***
+哈哈
