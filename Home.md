@@ -19,5 +19,5 @@
 
 [http://wiki.dzsc.com/info/7313.html](vi的3种模式)
 
->`var a = new Array();`
-`a.push(1);`
+> `var a = new Array();`
+> `a.push(1);`
