@@ -9,3 +9,5 @@
     将文件保存或退出vi，也可以设置编辑环境，如寻找字符串、列出行号……等。不过一般我们在使用时把vi简化成两个模式，就是将末行模式（last   line mode）也算入命令行模式command mode）。 
 
 ![3种模式之间的关系示意图](http://www.dzsc.com/news/uploadfile/2011525141834429.jpg)
+
+[http://wiki.dzsc.com/info/7313.html](vi的3中模式)
