@@ -10,12 +10,7 @@
 * test.js
 
 
-
-***
-
-
-
-`index.html`
+> index.html
 
 ***
 <!DOCTYPE html>
@@ -29,7 +24,7 @@
 </body>
 </html>
 
-`index.css`
+> index.css
 
 ***
 html,body{
@@ -37,7 +32,7 @@ html,body{
     background: red;
 }
 
-`**manifest.json(此文件很重要，必须要有)**`
+> **manifest.json(此文件很重要，必须要有)**
 
 ***
 { 
@@ -55,7 +50,7 @@ html,body{
   ]
 }
 
-`test.js`
+> test.js
 
 
 ***
