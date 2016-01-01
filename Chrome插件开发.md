@@ -63,3 +63,5 @@ html,body{
     alert('此页面共有 ' + img.length +" 张图片");
 })(this)
 ```
+
+[知乎上的开发指南](https://www.zhihu.com/question/20179805)
