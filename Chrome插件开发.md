@@ -64,6 +64,9 @@ html,body{
 })(this)
 ```
 
+
+![把创建的chrome插件加入到chrome中](http://ww2.sinaimg.cn/bmiddle/6fd55a97jw1ezk792lakij21kc0fcgnq.jpg)
+
 ***
 
 + [知乎上的开发指南](https://www.zhihu.com/question/20179805)
