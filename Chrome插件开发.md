@@ -25,10 +25,10 @@
 
 > index.css
 
-`html,body{
+```html,body{
     height: 100%;
     background: red;
-}`
+}```
 
 > **manifest.json(此文件很重要，必须要有)**
 
