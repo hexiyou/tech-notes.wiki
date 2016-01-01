@@ -13,9 +13,13 @@
 > index.html
 
 `<!DOCTYPE html>
+
 <html lang="en">
+
 <head>
+
 <meta charset="UTF-8">
+
 <title>测试chrome插件</title>
 </head>
 <body>
