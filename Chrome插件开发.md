@@ -36,7 +36,8 @@ html,body{
 
 > **manifest.json(此文件很重要，必须要有)**
 
-`{ 
+```
+{ 
   "name": "image counter",
   "version": "1.0.0",
   "manifest_version":2,
@@ -49,13 +50,16 @@ html,body{
       "js":["test.js"]
   }
   ]
-}`
+}
+```
 
 > test.js
 
 
-` ;(function(){
+```
+ ;(function(){
     var img = document.getElementsByTagName('img');
     console.log(img.length);
     alert('此页面共有 ' + img.length +" 张图片");
-})(this)`
+})(this)
+```
