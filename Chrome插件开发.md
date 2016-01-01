@@ -10,10 +10,10 @@
 * test.js
 
 
-***
-index.html
 
-`<!DOCTYPE html>
+`index.html`
+
+***<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -22,20 +22,18 @@ index.html
 <body>
 你好阿斯顿阿达阿斯顿啊
 </body>
-</html>`
+</html>
 
-***
-index.css
+`index.css`
 
-`html,body{
+***html,body{
     height: 100%;
     background: red;
-}`
+}
 
-***
-**manifest.json(此文件很重要，必须要有)**
+`**manifest.json(此文件很重要，必须要有)**`
 
-`{ 
+***{ 
   "name": "image counter",
   "version": "1.0.0",
   "manifest_version":2,
@@ -48,13 +46,12 @@ index.css
       "js":["test.js"]
   }
   ]
-}`
+}
 
-***
-test.js
+`test.js`
 
-`;(function(){
+***;(function(){
     var img = document.getElementsByTagName('img');
     console.log(img.length);
     alert('此页面共有 ' + img.length +" 张图片");
-})(this)`
+})(this)
