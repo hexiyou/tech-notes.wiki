@@ -12,23 +12,27 @@
 
 > index.html
 
-`<!DOCTYPE html>`
-`<html lang="en">`
-`<head>`
-`<meta charset="UTF-8">`
-`<title>测试chrome插件</title>`
-`</head>`
-`<body>`
-`你好阿斯顿阿达阿斯顿啊`
-`</body>`
-`</html>`
+```
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>测试chrome插件</title>
+</head>
+<body>
+你好阿斯顿阿达阿斯顿啊
+</body>
+</html>
+```
 
 > index.css
 
-```html,body{
+```
+html,body{
     height: 100%;
     background: red;
-}```
+}
+```
 
 > **manifest.json(此文件很重要，必须要有)**
 
