@@ -1,4 +1,4 @@
-# 记一次成功的Chrome插件开发。
+# 记一次成功的Chrome插件开发
 
 首先，创建一个文件夹，chrome-dev
 
@@ -44,11 +44,11 @@ html,body{
   "description": "by 李彦峰",
   "permissions": ["http://*/*"],
   "content_scripts":[
-  {
-      "matches":["http://www.diaox2.com/article/1170.html"],
-      "css":["index.css"],
-      "js":["test.js"]
-  }
+    {
+       "matches":["http://www.diaox2.com/article/1170.html"],
+       "css":["index.css"],
+       "js":["test.js"]
+    }
   ]
 }
 ```
