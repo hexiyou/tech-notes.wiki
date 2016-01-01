@@ -64,4 +64,7 @@ html,body{
 })(this)
 ```
 
-[知乎上的开发指南](https://www.zhihu.com/question/20179805)
+***
+
++ [知乎上的开发指南](https://www.zhihu.com/question/20179805)
++ [360的翻译](http://open.chrome.360.cn/extension_dev/overview.html)
