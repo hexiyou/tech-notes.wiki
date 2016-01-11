@@ -31,7 +31,7 @@
     font-size: 64px; } }
 
 <!--这段代码是新加的，保证能囊括魅族pro4的384px的逻辑像素-->
-@media screen and (max-width: 385px) {
+@media screen and (max-width: 384px) {
   button, html, input {
     font-size: 60px; } }
 
