@@ -5,7 +5,7 @@
    例如：男友 -> %E7%94%B7%E5%8F%8B
         http://t.diaox2.com/男友.html#男友 -> http://t.diaox2.com/%E7%94%B7%E5%8F%8B.html#%E7%94%B7%E5%8F%8B
  
-3、虽然在眼镜看到的地址栏中，含有中文的url并不是encode方式，其实是一个障眼法，
+3、虽然在眼睛看到的地址栏中，含有中文的url并不是encode方式，其实是一个障眼法，
 
    例如：http://t.diaox2.com/view/test/gift/男友.html#男友
 
