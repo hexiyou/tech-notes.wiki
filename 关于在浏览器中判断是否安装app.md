@@ -24,7 +24,7 @@ window.location = 'diaodiao://';
   * QQ空间可呼起APP
   * 微信不能呼起APP
   
-* IOS9.2.1中的safari（弹出提示）、百度可以呼起app，但是在`qq/微信`中`不能呼起app`，只能跳转到下载页
+* IOS9.2.1（都可以跳转到下载页）
   * safari可呼起APP，但在呼起之前会弹出提示，需要选择“open”之后才会呼起
   * **手机百度可呼起APP**
   * QQ空间可呼起APP
@@ -42,3 +42,5 @@ window.location = 'diaodiao://';
   * 微信可呼起APP（APP的呼起会晚于跳转到下载页）
   * **手机百度可呼起APP**
   * 微博不能呼起APP
+
+> **持续更新中**
