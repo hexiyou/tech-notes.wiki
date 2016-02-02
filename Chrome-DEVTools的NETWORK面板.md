@@ -26,7 +26,7 @@ Latency：Latency is the time to load the first byte in the response
 
 Latency是一个资源从`开始发送请求`到接收到该资源的`第一个byte`时的总用时
 
-所以，`Latency < Time` 永远成立，我认为`Time - Latency`的差值可做作为`资源下载`的时间。
+所以，`Latency < Time` 永远成立，**`Time - Latency`的差值就是`资源下载`的时间**。
 
 Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触发的时间点，一条红色的线是`load`事件触发的时间点
 
