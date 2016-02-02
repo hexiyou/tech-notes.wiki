@@ -30,5 +30,24 @@ Latency是一个资源从`开始发送请求`到接收到该资源的`第一个b
 
 Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触发的时间点，一条红色的线是`load`事件触发的时间点
 
-关于Timeline中时间的计算：
-![](http://ww2.sinaimg.cn/mw1024/6fd55a97jw1f0l1r74sjjj21kw0d5djb.jpg)
+> 含DNS Lookup 和 Initial connection：
+
+![含DNS Lookup 和 Initial connection](http://ww4.sinaimg.cn/large/6fd55a97jw1f0l1yke99gj21kw0d5jvx.jpg)
+
+`Queueing + Stalled + Proxy negotiation + DNS Lookup + Initial connection + Request sent + TTFB + Content Download = Explanation`
+
+`Stalled + Proxy negotiation + DNS Lookup + Initial connection + Request sent + TTFB + Content Download = Time`
+
+ 因此有 `Queueing + Time = Explannation`
+
+> 不含DNS Lookup 和 Initial connection：
+
+![不含DNS Lookup 和 Initial connection](http://ww2.sinaimg.cn/large/6fd55a97jw1f0l250q20rj21kw0bpn0w.jpg)
+
+`Queueing + Stalled + Proxy negotiation + Request sent + TTFB + Content Download = Explanation = Explannation`
+
+`Stalled + Proxy negotiation + Request sent + TTFB + Content Download = Time`
+
+因此也有 `Queueing + Time = Explannation`
+
+**以上的等式都为约等且不遵循四舍五入**
