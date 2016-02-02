@@ -1,4 +1,4 @@
-# Part1:
+# 大小相关
 
 Size：Size is the combined size of the response headers (usually a few hundred bytes) plus the response body, as delivered by the server；
 
@@ -16,7 +16,7 @@ Content是资源在硬盘上的真实大小。
 
 ***
 
-# Part 2
+# 时间相关
 
 Time：Time is total duration, from the start of the request to the receipt of the final byte in the response
 
