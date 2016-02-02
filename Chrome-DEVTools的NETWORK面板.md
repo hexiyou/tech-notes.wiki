@@ -50,4 +50,6 @@ Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触
 
 因此也有 `Queueing + Time = Explannation`
 
+> 如果含`SSL`，那么`Explannation`和`Time`都不把`SSL`计算在内
+
 **以上的等式都为约等且不遵循四舍五入**
