@@ -1,3 +1,5 @@
+[参考资料：谷歌chrome开发文档](https://developers.google.com/web/tools/chrome-devtools/profile/network-performance/resource-loading)
+
 # 大小相关
 
 Size：Size is the combined size of the response headers (usually a few hundred bytes) plus the response body, as delivered by the server；
