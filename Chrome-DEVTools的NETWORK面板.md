@@ -55,3 +55,30 @@ Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触
 > 如果含`SSL`，那么`Explannation`和`Time`都不把`SSL`计算在内。当scheme是HTTPS时，会有`SSL`，这也是HTTPS慢的原因之一
 
 **以上的等式都为约等且不遵循四舍五入**
+
+`javascript
+function testSpeed(url,fileSize){
+    var startTime,endTime,duration,speedBps,speedKbps,speedMbps;
+    var download = new Image();
+    var size = fileSize * 8;
+    download.onload = function(){
+        endTime = +new Date();
+        duration = (endTime - startTime)/1000;
+        speedBps = (size / duration).toFixed(2);
+        speedKbps = (speedBps / 1024).toFixed(2);
+        speedMbps = (speedKbps / 1024).toFixed(2);
+        console.log("duration(ms):"+(endTime - startTime));
+        console.log("duration(s):"+duration.toFixed(2));
+        console.log("speedBps:"+speedBps);
+        console.log("speedKbps:"+speedKbps);
+        console.log("speedMbps:"+speedMbps);
+
+    }
+    startTime = +new Date();
+    download.src = url + "?n=" + Math.random();
+        // 13,129
+ }
+ testSpeed("http://t.diaox2.com/view/test/lyf/test_speed.jpeg",2660306);
+ // testSpeed("http://t.diaox2.com/view/test/lyf/test_speed2.png",2660306);
+
+`
