@@ -46,7 +46,7 @@ Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触
 
 ![不含DNS Lookup 和 Initial connection](http://ww2.sinaimg.cn/large/6fd55a97jw1f0l250q20rj21kw0bpn0w.jpg)
 
-`Queueing + Stalled + Proxy negotiation + Request sent + TTFB + Content Download = Explanation = Explannation`
+`Queueing + Stalled + Proxy negotiation + Request sent + TTFB + Content Download = Explanation`
 
 `Stalled + Proxy negotiation + Request sent + TTFB + Content Download = Time`
 
