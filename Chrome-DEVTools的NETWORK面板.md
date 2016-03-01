@@ -56,7 +56,7 @@ Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触
 
 **以上的等式都为约等且不遵循四舍五入**
 
-`javascript
+```javascript
 function testSpeed(url,fileSize){
     var startTime,endTime,duration,speedBps,speedKbps,speedMbps;
     var download = new Image();
@@ -81,4 +81,4 @@ function testSpeed(url,fileSize){
  testSpeed("http://t.diaox2.com/view/test/lyf/test_speed.jpeg",2660306);
  // testSpeed("http://t.diaox2.com/view/test/lyf/test_speed2.png",2660306);
 
-`
+```
