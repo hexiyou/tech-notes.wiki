@@ -230,9 +230,6 @@ _color:green;
 
 ***
 
-```
-记录（测试）于2016年3月4号
+> **记录（测试）于2016年3月4号**
 
-其中Chrome、Safari、Firefox、Opear在Mac OS X中测试，IE在Windows10中测试，也包括Edge13
-
-```
+> **其中 _Chrome_ 、_Safari_、_Firefox_、_Opear_在Mac OS X中测试；_IE_、_Edge13_在Windows10中测试**。
