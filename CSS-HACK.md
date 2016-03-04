@@ -119,11 +119,45 @@ _color:green;
 
 ```
 
+### 十、IE9 CSS hack
+
+> 经过不懈的寻找，我终于找到了IE9 only的hack，这也是一个组合hack，需要用到IE10+的hack（见十一）和IE9/10的hack
+
+```css
+
+  /* IE9 css hack */
+  .demo{
+    color:green;
+    color:red\9\0;
+    *color:green;
+  }
+  @media screen and (-ms-high-contrast:active),(-ms-high-contrast: none) { 
+   .demo { color: green; } 
+  }
+
+```
+
+### 十一、IE10+ CSS hack
+
+> 经过不懈的寻找，我终于找到了IE9 only的hack，这也是一个组合hack，需要用到IE10+的hack和IE9/10的hack
+
+```css
+
+/* IE10+ css hack */
+.demo{
+  color:green;
+}
+@media screen and (-ms-high-contrast:active),(-ms-high-contrast: none) { 
+   .demo { color: red; } 
+}
+
+```
+
 ***
 
 
 
-## 十、各种CSS hack的测试例子
+## 十一、各种CSS hack的测试例子
 
 ```HTML
 
@@ -178,7 +212,7 @@ _color:green;
   .IE910-hack{
     color:green;
     color:red\9\0;
-    *color:green; /* 修复一下，让IE6/7还是显示绿色 */
+    *color:green;
   }
   /* IE67 css hack */
   .IE67-hack{
@@ -199,6 +233,7 @@ _color:green;
   /* 
     IE7 css hack 
     听说在傲游浏览器下也起作用？
+    那位同学试一下，并且把起作用的傲游浏览器版本区间告诉我
   */
   .IE7-hack{
     color:green;
@@ -210,18 +245,71 @@ _color:green;
     color:green;
     _color:red;
   }
+ /* IE10+ css hack */
+.IE10AndUp-hack{
+  color:green;
+}
+@media screen and (-ms-high-contrast:active),(-ms-high-contrast: none) { 
+   .IE10AndUp-hack { color: red; } 
+}
+ /* IE9 css hack */
+  .IE9-hack{
+    color:green;
+    color:red\9\0;
+    *color:green;
+  }
+  @media screen and (-ms-high-contrast:active),(-ms-high-contrast: none) { 
+   .IE9-hack { color: green; } 
+  }
 </style>
 </head>
 <body>
-  <p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-  <p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
+<p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE10AndUp-hack">我在IE10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE9-hack">我在IE9浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+<script>
+    function Person(name,age){
+        this.name = name;
+        this.age = age;
+    }
+    function Student(stuNumber,score){
+        this.stuNumber = stuNumber;
+        this.score = score;
+    }
+    Student.prototype = new Person('李彦峰',26);
+    // Student.prototype = Person.prototype;
+
+    var stu = new Student(455322185,100);
+    var person = new Person('高国静',28);
+    console.log(person.constructor);
+    // console.dir(person);
+
+    console.log(stu.name);
+    console.log(stu.age);
+    console.log(stu.stuNumber);
+    console.log(stu.score);
+    console.dir(stu);
+
+    // console.dir({
+    //     id:1
+    // })
+
+    function Car(){
+    }
+    var car = new Car();
+    console.dir(car);
+
+    console.dir(document.querySelector("p"));
+
+</script>
 </body>
 </html>
 
