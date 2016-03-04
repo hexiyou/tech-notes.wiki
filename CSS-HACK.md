@@ -1,7 +1,12 @@
 
- ### Webkit内核CSS hack（Chrome、Safari、Opera）
+
+
+ 
+### 一、Webkit内核CSS hack（Chrome、Safari、Opera）
  > 注：很奇怪，在Windows10中的Edge（版本是13）下，竟然也起作用，莫非微软要向Webkit看齐？
   
+```css
+
 @media screen and (-webkit-min-device-pixel-ratio:0) { 
      .demo { 
        /*  
@@ -10,9 +15,13 @@
      } 
   }
 
- --------------------------------------------------------------
-    Firefox CSS hack
+
+```
+***
+
+### 二、Firefox CSS hack
    
+   ```css
    @-moz-document url-prefix(){
      
         .demo { 
@@ -21,12 +30,14 @@
            */
         } 
    }
+   ```
   
- --------------------------------------------------------------
+***
 
-    IE8/9/10/11 CSS hack
+### 三、IE8/9/10/11 CSS hack
    
-   @media screen\0 {
+   ```css
+@media screen\0 {
       .demo{
           /* 
            这里写在IE 8 9 10 11下起作用的样式
@@ -34,10 +45,14 @@
       }
    }
 
---------------------------------------------------------------
+```
 
-   IE6/7/8 CSS hack
+***
+
+
+### 四、IE6/7/8 CSS hack
   
+```css
 @media \0screen\,screen\9 {
     .demo{
         /* 
@@ -45,55 +60,70 @@
        */
     }
   }
+```
 
---------------------------------------------------------------
+***
 
-   IE9/10 CSS hack
+
+### 五、IE9/10 CSS hack
    
-   注：IE9/10能识别CSS属性值后面的\9\0,所以想要在IE9/10下表现出来的样式，可以在后面加\9\0即可 
+   > 注：IE9/10能识别CSS属性值后面的\9\0,所以想要在IE9/10下表现出来的样式，可以在后面加\9\0即可 
           此hack有一个问题，即设置的所有属性在IE7下都不起作用，可以使用 IE6/7 的hack来修复一下
   
-   display: none\9\0; 
+   ```css
+display: none\9\0; 
+```
    
 
---------------------------------------------------------------
+***
 
-IE6/7 CSS hack
+### 六、IE6/7 CSS hack
 
-注：IE6/7能识别CSS属性前面的 * ,所以想要在IE6/7下表现出来的样式，可以在前面面加 * 即可 
+> 注：IE6/7能识别CSS属性前面的 * ,所以想要在IE6/7下表现出来的样式，可以在前面面加 * 即可 
 
- *display:none;
+ ```css
+*display:none;
+```
 
---------------------------------------------------------------
+***
 
-IE8 CSS hack
+### 七、IE8 CSS hack
 
- @media \0screen\,screen\9 {
+```css 
+@media \0screen\,screen\9 {
     .demo{
          /* 
           这里写在IE8 下起作用的样式
         */
     }
    }
+```
+***
 
---------------------------------------------------------------
+### 八、IE7 CSS hack
 
-IE7 CSS hack
+> 注：IE7的单独的CSS hack 必须结合着IE6的hack使用
 
-注：IE7的单独的CSS hack 必须结合着IE6的hack使用
-
- *color:red;
+```css
+*color:red;
 _color:green; 
+```
 
---------------------------------------------------------------
+***
 
-IE6 CSS hack
+### 九、IE6 CSS hack
+
+```css
 
 _color:green;
 
-------------------------------------------------------
+```
 
-各种CSS hack的测试例子
+***
+
+
+
+## 十、各种CSS hack的测试例子
 
 ```HTML
 
@@ -183,15 +213,15 @@ _color:green;
 </style>
 </head>
 <body>
-<p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
-<p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
+   <p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+   <p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
 </body>
 </html>
 
