@@ -263,52 +263,17 @@ _color:green;
 </style>
 </head>
 <body>
-<p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
-<p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE10AndUp-hack">我在IE10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE9-hack">我在IE9浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
-<script>
-    function Person(name,age){
-        this.name = name;
-        this.age = age;
-    }
-    function Student(stuNumber,score){
-        this.stuNumber = stuNumber;
-        this.score = score;
-    }
-    Student.prototype = new Person('李彦峰',26);
-    // Student.prototype = Person.prototype;
-
-    var stu = new Student(455322185,100);
-    var person = new Person('高国静',28);
-    console.log(person.constructor);
-    // console.dir(person);
-
-    console.log(stu.name);
-    console.log(stu.age);
-    console.log(stu.stuNumber);
-    console.log(stu.score);
-    console.dir(stu);
-
-    // console.dir({
-    //     id:1
-    // })
-
-    function Car(){
-    }
-    var car = new Car();
-    console.dir(car);
-
-    console.dir(document.querySelector("p"));
-
-</script>
+  <p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
+  <p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE10AndUp-hack">我在IE10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE910-hack">我在IE9/10浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE67-hack">我在IE6/7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE8-hack">我在IE8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE9-hack">我在IE9浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE7-hack">我在IE7浏览器下显示为红色，在其他浏览器下显示为绿色</p>
+  <p class="IE6-hack">我在IE6浏览器下显示为红色，在其他浏览器下显示为绿色</p>
 </body>
 </html>
 
