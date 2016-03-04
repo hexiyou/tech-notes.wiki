@@ -121,7 +121,7 @@ _color:green;
 
 ### 十、IE9 CSS hack
 
-> 经过不懈的寻找，我终于找到了IE9 only的hack，这也是一个组合hack，需要用到IE10+的hack（见十一）和IE9/10的hack
+> 经过不懈的寻找，我终于找到了IE9 only的hack，这也是一个组合hack，需要用到IE10+的hack（见十一）和IE9/10的hack :100: 
 
 ```css
 
@@ -138,8 +138,6 @@ _color:green;
 ```
 
 ### 十一、IE10+ CSS hack
-
-> 经过不懈的寻找，我终于找到了IE9 only的hack，这也是一个组合hack，需要用到IE10+的hack和IE9/10的hack
 
 ```css
 
