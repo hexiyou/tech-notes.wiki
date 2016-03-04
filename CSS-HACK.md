@@ -1,6 +1,6 @@
---------------------------------------------------------------
- Webkit内核CSS hack（Chrome、Safari、Opera）。
- 注：很奇怪，在Windows10中的Edge（版本是13）下，竟然也起作用，莫非微软要向Webkit看齐？
+
+ ### Webkit内核CSS hack（Chrome、Safari、Opera）
+ > 注：很奇怪，在Windows10中的Edge（版本是13）下，竟然也起作用，莫非微软要向Webkit看齐？
   
 @media screen and (-webkit-min-device-pixel-ratio:0) { 
      .demo { 
