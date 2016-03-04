@@ -213,7 +213,7 @@ _color:green;
 </style>
 </head>
 <body>
-  <p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他非webkit内核浏览器下显示为绿色</p>
+  <p class="webkit-hack">我在webkit内核浏览器下显示为红色，在其他浏览器下显示为绿色</p>
   <p class="firefox-hack">我在firefox浏览器下显示为红色，在其他浏览器下显示为绿色</p>
   <p class="IE-hack">我在IE8/9/10/11浏览器下显示为红色，在其他浏览器下显示为绿色</p>
   <p class="IE678-hack">我在IE6/7/8浏览器下显示为红色，在其他浏览器下显示为绿色</p>
