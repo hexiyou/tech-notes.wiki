@@ -228,6 +228,11 @@ _color:green;
 ```
 
 
+***
+
+```
 记录（测试）于2016年3月4号
 
 其中Chrome、Safari、Firefox、Opear在Mac OS X中测试，IE在Windows10中测试，也包括Edge13
+
+```
