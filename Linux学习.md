@@ -91,6 +91,8 @@
    * grep 要查找的字符串 文件
      
      * ```grep liyanfeng ~/node.txt ``` 在node.txt下查找字符串```liyanfeng```，会列出来所有含有该字符串的行
+     * ```grep -i liyanfeng ~/node.txt```在node.txt下查找字符串```liyanfeng```，忽略大小写，会列出来所有含有该字符串的行
+     * ```grep -v liyanfeng ~/node.txt```在node.txt下查找不包含字符串```liyanfeng```的行
 
 ### 3. 压缩与解压缩命令
 
