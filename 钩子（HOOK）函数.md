@@ -104,7 +104,7 @@ function hookFunc(){
 test.hook(test,hookFunc,window,"test");
 window.onload = function(){
   
-  // 在test函数执行前，先执行钩子函数hookFunc，所以先弹出 hoocFunc 再弹出 test
+  // 由于钩子函数hookFunc钩住了test函数，所以test执行时，会先执行hookFunc。
   test();
 
 }
