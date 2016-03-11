@@ -1,6 +1,6 @@
 # 技术随笔
 
-### 目录
+### 目录 :100: 
 
 1. [Chrome-DEVTools的NETWORK面板](Chrome-DEVTools的NETWORK面板)
 2. [Chrome插件开发](Chrome插件开发)
