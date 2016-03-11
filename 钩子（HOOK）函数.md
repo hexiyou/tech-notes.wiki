@@ -97,16 +97,18 @@ hook.initEnv();
 function test(){
     alert('test');
 }
+
 // 这个是钩子函数。此钩子函数内心戏：我只喜欢test函数，所以我必须出现在她前面（在她前面执行），这样她才能看到我。
 function hookFunc(){
     alert('hookFunc');
 }
+
+// hookFunc钩住test
 test.hook(test,hookFunc,window,"test");
+
 window.onload = function(){
-  
   // 由于钩子函数hookFunc钩住了test函数，所以test执行时，会先执行hookFunc。
   test();
-
 }
 
 ```
