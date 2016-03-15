@@ -78,6 +78,7 @@ function log(){
          // 第一个参数是apply要执行的函数，第二个参数为context，第三个参数为要执行函数的参数列表
          Function.apply.call(console.log,console,arguments);
          // console.log.apply(console,arguments); // 为什么不这样写？
+         // Function.prototype.apply.call(console.log,console,arguments); // 也是可以的。
 
    }
    
