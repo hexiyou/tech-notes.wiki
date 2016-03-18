@@ -86,3 +86,55 @@ function log(){
 
 
 ```
+
+### 二、构造函数中return
+
+1. **构造函数return基本类型的值**
+
+```javascript
+
+function Person(){
+
+   var a = 2;
+  
+   this.a = a;
+
+   return a;
+  
+}
+
+var p = new Person();
+
+console.dir(p); // 此时p的值并不是2，而是一个有一个属性a其值为2的对象
+
+```
+
+2. **构造函数return Object类型的值**
+
+```javascript
+
+function Person(){
+ 
+    var a = 2
+
+    return {
+      
+       name:"李彦峰",
+       a : a
+  
+    }
+
+}
+var p = new Person();
+
+console.dir(p); // 此时p为一个对象 {name:"李彦峰",a:2}
+
+```
+
+**结论：**
+
+1. 在构造器中```return```，如果是基本类型的值，那么使用```new```操作符将会按照预期，返回一个对象，就相当于构造函数中的```return```语句不存在一样
+
+2. 在构造器中如果```return```的是一个Object类型（function/基本类型的包装类型/Object类型），那么```new```操作符就相当于不存在一样，也就是说，js引擎会把```return```出去的引用值作为变量，而不会把```new```出来的新对象的引用赋值给相应的变量。。
+
+
