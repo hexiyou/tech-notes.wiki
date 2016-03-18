@@ -214,5 +214,27 @@ outer(1,2,3,4);
 ### 五、arguments
 
 
+```arguments```对象拥有一个```callee```属性，该属性是一个指针，指向拥有这个```arguments```对象的函数
+
+```arguments```对象内部属性值是跟参数一一对应的，改变其中一个的值都会影响另外一个。
+
+看代码：
+
+```javascript
+
+function test(a,b,c){
+    console.log(arguments); // [1,2,4]
+    a = 8;
+    console.log(arguments); // [8,2,4]
+    arguments[1] = 909;
+    console.log(b); // 909
+    console.log(arguments); // [8,909,4]
+}
+test(1,2,4);
+
+
+```
+
 **严格模式下不能访问```arguments```对象的```callee```属性**
+
 
