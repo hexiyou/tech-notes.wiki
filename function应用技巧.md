@@ -31,7 +31,7 @@ var obj = new function(){
 
 
 
-2. **用法二**
+2.**用法二**
 
 > 此种用法就是闭包而已
 
@@ -91,7 +91,7 @@ function log(){
 
 ### 二、构造函数中return
 
-1. **构造函数return基本类型的值**
+1.**构造函数return基本类型的值**
 
 ```javascript
 
@@ -112,7 +112,7 @@ console.dir(p); // 此时p的值并不是2，而是一个有一个属性a其值�
 ```
 
 
-2. **构造函数return Object类型的值**
+2.**构造函数return Object类型的值**
 
 
 
