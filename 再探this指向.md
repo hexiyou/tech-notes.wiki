@@ -37,3 +37,35 @@
 
  (obj.sayProperty)(); // obj property
 ```
+
+### 第三个例子
+
+```javascript
+
+// 如果不适用严格模式，那么两个函数内部的this都是指向window的
+"use strict";
+
+(function(){
+    console.log("IIFE inner",this); // undefined
+    function test(){ 
+        console.log("this inner",this) // undefined
+    }
+    test();
+})()
+
+```
+
+### 结论
+
+1. 普通函数调用，this为全局对象或是undefined
+2. 作为对象的方法，this为那个对象
+3. new 表达式，this为以该函数为原型的新创建的对象
+4. 使用 apply/call指定 this
+5. 用bind绑定固定的this
+6. 事件处理函数中的this是当前的触发事件的DOM元素(event.currentTarget)
+7. **this跟代码中的位置没关系，是在执行的时候赋值的**
+8. **this是不会沿着变量作用域、原型链或闭包结构向上查找**
+9. **this只存在于函数调用期间，在变量作用域中不存在**跟第```7```条是一个意思，这里列出来，是为了在不同的语境下理解
+
+> 
+
