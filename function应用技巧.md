@@ -55,7 +55,7 @@ test(3);//6
 
 ```javascript
 
-var test = (new function(){
+var test = (function(){
 
    var a = 1;
    var b = 2;
