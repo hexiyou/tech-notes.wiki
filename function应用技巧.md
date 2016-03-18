@@ -141,3 +141,43 @@ console.dir(p); // 此时p为一个对象 {name:"李彦峰",a:2}
 2. 在构造器中如果```return```的是一个Object类型（function/基本类型的包装类型/Object类型），那么```new```操作符就相当于不存在一样，也就是说，js引擎会把```return```出去的引用值作为变量，而不会把```new```出来的新对象的引用赋值给相应的变量。。
 
 
+### 三、函数的属性
+
+1. **函数的属性列表**
+
+   * arguments
+   * caller 
+   * length
+   * name
+   * prototype
+
+上述的属性都可以通过 ```函数名.属性```来引用，如果是函数表达式的话，```name```是空串，```length```是形参的个数。
+
+```javascript
+
+function outer(a,b,c){
+    console.log(outer.arguments); // [1,2,3,4]
+    console.log(outer.caller); // null
+    console.log(outer.length); // 3
+    console.log(outer.name); // outer
+    function inner(){
+        console.log(inner.arguments); // []
+        console.log(inner.caller); // 打印出整个函数体
+        console.log(inner.length); // 0
+        console.log(inner.name); // inner
+ 
+        // 内部函数访问外部函数的属性    
+        console.log(arguments.callee.caller.arguments); // [1,2,3,4]
+        // console.log(inner.caller.arguments);  // [1,2,3,4]
+        console.log(arguments.callee.caller.caller); // null
+        // console.log(inner.caller.caller); // null
+        console.log(arguments.callee.caller.length); // 3
+        // console.log(inner.caller.length); // 3
+        console.log(arguments.callee.caller.name); // outer
+        // console.log(inner.caller.name); // outer
+    }
+    inner();
+}
+outer(1,2,3,4);
+
+```
