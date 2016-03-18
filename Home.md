@@ -5,7 +5,7 @@
 1. [Chrome-DEVTools的NETWORK面板](Chrome-DEVTools的NETWORK面板)
 2. [Chrome插件开发](Chrome插件开发)
 3. [CSS HACK](CSS HACK)
-4. [JavaScript中的this](JavaScript中的this)
+4. [再探this指向](再探this指向)
 5. [Linux学习](Linux学习)
 6. [location.href跳转的时机](location.href跳转的时机)
 7. [vi的3种模式及切换](vi的3种模式及切换)
