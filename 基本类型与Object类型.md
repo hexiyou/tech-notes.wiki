@@ -6,6 +6,8 @@
 
 显然这两种说法是矛盾的，那么```var bol = true; var num = 1; var str = 'abc'```，其中的```bol,num,str``` 到底是对象还是基本类型？
 
+其实它们是**基本类型**
+
 ### 实验：
 
 ```javascript
@@ -32,9 +34,6 @@ var num = 1;
  console.log(strObj.constructor); // String
 
 ```
-
-
-其实它们是**基本类型**
 
 记住下面一句话：
 
