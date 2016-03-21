@@ -43,3 +43,4 @@ var num = 1;
 
 **但当成对象来用（调用属性，方法）时，才会调用构造器**
 
+GET到的点在[https://segmentfault.com/q/1010000004655644?_ea=681241](https://segmentfault.com/q/1010000004655644?_ea=681241)
