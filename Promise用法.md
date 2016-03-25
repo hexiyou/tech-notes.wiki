@@ -1,3 +1,30 @@
+
+Promise最长使用的场景是：多层嵌套的回调（callback hell 回调地域）
+
+例如：
+
+```javascript
+
+loadImg('1.png',function(){
+  
+  loadImg('2.png',function(){
+
+       loadImg('3.png',function(){
+
+           console.log('all done...')
+       })    
+
+  })
+
+})
+
+// 改成Promise之后
+
+loadImg('1.png').then(loadImg('2.png')).then(loadImg('3.png'));
+
+```
+
+
 ### 1、直接使用
 
 ```javascript
