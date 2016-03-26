@@ -20,4 +20,4 @@
 
 ![3种模式之间的关系示意图](http://www.dzsc.com/news/uploadfile/2011525141834429.jpg)
 
-[http://ju.outofmemory.cn/entry/79671](vim教程)
+[http://ju.outofmemory.cn/entry/79671](http://ju.outofmemory.cn/entry/79671)
