@@ -67,5 +67,43 @@
 8. **this是不会沿着变量作用域、原型链或闭包结构向上查找**
 9. **this只存在于函数调用期间，在变量作用域中不存在**跟第```7```条是一个意思，这里列出来，是为了在不同的语境下理解
 
-> 
+
+
+
+***
+
+### 一个面试题
+
+```javascript
+
+var length = 10;
+    function fn(){
+        alert(this.length);
+    }
+    var obj = {
+        length:5,
+        method:function( fn /* , a */ ){
+            fn(); // 10
+            arguments[0](); //1
+            // this.method.arguments[0]();
+            // console.dir(arguments);
+            // console.dir(this.method.length);
+            // console.dir(arguments.length);
+        }
+    }
+    obj.method(fn);
+
+```
+
+第一个弹出10应该好理解，第二个弹出1
+arguments并不是一个数组
+arguments[0]这个0就相当于arguments的一个属性，跟obj[attrName]是一样的
+arguments[0]()就跟调用obj[attrName]一样，这时候fn里面的this就指向arguments了
+这样就能理解后一个为什么是1了
+
+
+
+
+
+
 
