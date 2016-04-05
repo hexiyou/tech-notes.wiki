@@ -101,6 +101,7 @@ arguments[0]这个0就相当于arguments的一个属性，跟obj[attrName]是一
 arguments[0]()就跟调用obj[attrName]一样，这时候fn里面的this就指向arguments了
 这样就能理解后一个为什么是1了
 
+[https://segmentfault.com/q/1010000004867221?_ea=712571](https://segmentfault.com/q/1010000004867221?_ea=712571)
 
 
 
