@@ -2,7 +2,7 @@
 
 常见移动设备尺寸列表：
 * 320 iphone4/s iphone5/s （4吋屏幕）
-* 360 sumsang galaxy node2/3 s3/4
+* 360 sumsang galaxy node2/3 s3/4 & Google Nexus 5
 * 375 iphone6/s （4.7吋屏幕）
 * 384 meizuo pro4 & LG Optimus L70 & Google Nexus 4
 * 400
