@@ -11,6 +11,7 @@
 * 424
 * 480
 * 540
+* 520
 * 600 BlackBerry PlayBook & Google Nexus 7
 * 720
 * 768
