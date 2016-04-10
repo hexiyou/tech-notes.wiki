@@ -6,7 +6,7 @@
 * 375 iphone6/s （4.7吋屏幕）
 * 384 meizuo pro4
 * 400
-* 412
+* 412 Google Nexus 6
 * 414 iphone6/s plus（5.5吋屏幕）
 * 424
 * 480
