@@ -4,7 +4,7 @@
 * 320 iphone4/s iphone5/s （4吋屏幕）
 * 360 sumsang galaxy node2/3 s3/4
 * 375 iphone6/s （4.7吋屏幕）
-* 384 meizuo pro4
+* 384 meizuo pro4 & LG Optimus L70
 * 400
 * 412 Google Nexus 6
 * 414 iphone6/s plus（5.5吋屏幕）
