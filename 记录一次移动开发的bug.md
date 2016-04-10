@@ -10,6 +10,7 @@
 * 414 iphone6/s plus（5.5吋屏幕）
 * 424
 * 480
+* 540
 * 600 BlackBerry PlayBook & Google Nexus 7
 * 720
 * 768
