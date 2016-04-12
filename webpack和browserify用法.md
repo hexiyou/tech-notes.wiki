@@ -56,6 +56,34 @@
    <script type="text/javascript" src="js/bundle.js"></script>
   ```
 
+
+
+### 两者共同部分：现有一个文件 ```test.js```
+
+test.js：
+
+```javascript
+
+module.exports = function(n){
+    console.log( n || "hello");
+}
+
+```
+
+引入：
+
+```javascript
+
+var $ = require('./jquery');
+var echarts = require('./echarts');
+var sayHello = require('./test');
+sayHello(); // hello
+sayHello('李彦峰');// 李彦峰
+
+```
+
+
+
 ### 两者之间的编译命令稍有区别，其他用法完全一样！！
 
 下一步学习怎么和```grunt```或```gulp```结合起来，监控文件变化，自动实现编译！！
