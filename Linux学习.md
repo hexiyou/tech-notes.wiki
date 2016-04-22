@@ -104,8 +104,12 @@
 > 所以在压缩之前，先要学会 _打包_ ，linux中有可以把目录_打包_成文件的```tar```命令
 
 
+## 登录服务器不用密码
 
-
+1. ```ssh-keygen -t [rsa|dsa]``` 在本机生成两个文件```/User/liyanfeng/.ssh/id_dsa & /User/liyanfeng/.ssh/id_rsa.pub```
+2. ```cd /User/liyanfeng/.ssh/ & scp id_rsa.pub user@xxx.xxx.xxx.xxx:~/.ssh```
+3. 登录到```user@xxx.xxx.xxx.xxx & cd ~/.ssh```
+4. ```cat id_dsa.pub >> authorized_keys & rm id_rsa.pub```
 
 
     
