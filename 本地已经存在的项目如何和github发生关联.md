@@ -8,3 +8,4 @@
 
 5. ```push -u origin master``` 把本地项目push到远程github仓库
 
+6. 本地仓库与远程仓库解除关联 ```rm -rf .git``` 删除该仓库的工作树即可
