@@ -6,6 +6,8 @@
 
 4. ```git remote add origin git@github.com:pod4g/sku.git``` 把本地项目和github远程仓库发生关联
 
+   可能需要执行```git config --global push.default matching```命令，使得push命令默认push到github的同名仓库中
+
 5. ```push -u origin master``` 把本地项目push到远程github仓库
 
 6. 本地仓库与远程仓库解除关联 ```rm -rf .git``` 删除该仓库的工作树即可
