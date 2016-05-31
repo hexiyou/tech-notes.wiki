@@ -8,4 +8,5 @@
 
    - ```chown -R $(whoami)```
    - ```ln -s $(pwd)/test.txt /tmp/test.soft.txt```
+   - 进入node命令所在的命令 ```cd $(which node)/../``` 
 
