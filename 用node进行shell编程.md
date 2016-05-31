@@ -8,19 +8,19 @@ a文件里的内容为```1,2,3```
 
 ```javascript
 #!/usr/local/bin/node
+
 var fs = require('fs')
 var args = process.argv.slice(2)
 var text = ""
-args.forEach(function(file){
-  console.log(file);
-  try{
-    text = text + "\n" + String(fs.readFileSync(file)).trim()
-  }catch(e){
-    console.log(e.toString())
-  }
+args.forEach(file => {
+    try {
+        text = text + "\n" + String(fs.readFileSync(file)).trim()
+    } catch (e) {
+        console.log(e.toString())
+    }
 })
-if(text){
-    console.log(text.trim().split(/\n|,/).map( char => `\"${char}\"`).join(","))
+if (text) {
+    console.log(text.trim().split(/\n|,/).map(char => `\"${char}\"`).join(","))
 }
 ```
 
