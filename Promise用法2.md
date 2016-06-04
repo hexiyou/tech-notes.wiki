@@ -46,7 +46,7 @@ getData({
         allSKUList.push.apply(allSKUList,result[cid]);
     })
     console.log(allSKUList);
-    // 组装第二个异步任务需要的参数完
+    // 组装第二个异步任务需要的参数完成
 
     // 执行第二个异步任务
     return getData({
