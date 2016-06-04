@@ -17,7 +17,7 @@ var promise = new Promise(function(resolve){
 
 ```
 
-b.简写方式
+b. 简写方式
 
 ```javascript
 Promise.resolve(42).then(function(value){
