@@ -2,7 +2,7 @@
 
 ### 1、直接使用
 
-a.
+a. new方式
 
 ```javascript
 
@@ -17,7 +17,8 @@ var promise = new Promise(function(resolve){
 
 ```
 
-b.
+b.简写方式
+
 ```javascript
 Promise.resolve(42).then(function(value){
    console.log(value);
