@@ -2,6 +2,8 @@
 
 ### 1、直接使用
 
+a.
+
 ```javascript
 
 var promise = new Promise(function(resolve){
@@ -14,6 +16,14 @@ var promise = new Promise(function(resolve){
  })
 
 ```
+
+b.
+```javascript
+Promise.resolve(42).then(function(value){
+   console.log(value);
+})
+```
+
 
 ### 2、最常用的使用方法
 
