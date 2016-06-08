@@ -1,8 +1,8 @@
 ### 使用
 
 ```javascript
-
-var fn1 = function(a,b){
+// a,b,c不是必须的。可用arguments访问
+var fn1 = function(a,b,c){
   console.log(a);
   console.log(b);
   console.log(c);
