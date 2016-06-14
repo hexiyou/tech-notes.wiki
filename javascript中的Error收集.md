@@ -38,7 +38,7 @@
 ```javascript
  decodeURI("%");// URIError: URI malformed(…)
  decodeURIComponent("%") // URIError: URI malformed(…)
- // 奇怪的时，unescape("%") 却不会引发错误
+ // 奇怪的是，unescape("%") 却不会引发错误
  unescape("%");// %
 ```
 
