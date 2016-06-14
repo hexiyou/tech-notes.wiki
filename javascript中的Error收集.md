@@ -6,6 +6,10 @@
   var a = { var b = 2; } // SyntaxError
 
   var a； // SyntaxError 后面是中文分号
+
+  var json = "{'name':'liyanfeng'}";
+  
+  var obj = JSON.parse(json); // SyntaxError: Unexpected token ' in JSON at position 1(…)
  ```
 
 ### 2. TypeError 类型错误。
