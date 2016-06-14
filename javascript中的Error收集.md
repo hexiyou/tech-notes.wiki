@@ -33,4 +33,36 @@
 ```
 
 
+### 4. URIError URI错误。
 
+```javascript
+ decodeURI("%");// URIError: URI malformed(…)
+ decodeURIComponent("%") // URIError: URI malformed(…)
+ // 奇怪的时，unescape("%") 却不会引发错误
+ unescape("%");// %
+```
+
+### 5. RangeError 用来自定义范围错误。
+
+```javascript
+var min = 0, max = 400, check = function(num) {
+    if (num < min || num > max) {
+        throw new RangeError('Parameter must be between ' + min + ' and ' + max);
+    }
+};
+try {
+  check(500);
+} catch (e) {
+  if (e instanceof RangeError) {
+    // Handle range error
+    throw e; 
+  }
+}
+try {
+  check(300);
+} catch (e) {
+  if (e instanceof RangeError) {
+    throw e;
+  }
+}
+```
