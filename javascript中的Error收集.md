@@ -1,0 +1,22 @@
+1. javascript中未捕获的error会阻止掉js代码继续往下执行
+
+2. SyntaxError 语法错误
+
+  var a = { var b = 2; } // SyntaxError
+
+  var a； // SyntaxError 后面是中文分号
+
+3. TypeError 类型错误
+
+   var obj = {};
+   obj.map(); // TypeError: a.map is not a function(…)
+
+   var d;
+   d.length; // TypeError: Cannot read property 'length' of undefined
+
+4. ReferenceError
+
+   var a = undefinedVariable; // ReferenceError: undefinedVariable is not defined(…)
+
+
+
