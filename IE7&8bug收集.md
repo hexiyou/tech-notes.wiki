@@ -12,3 +12,64 @@
 ```
 
 > 与标准的区别：在标准下，4个test都返回true
+
+2. toString的返回结果
+
+> 12个build-in对象：`Global`,`Object`,`Number`,`Boolean`,`String`,`Array`,`Function`,`Date`,`RegExp`,`Math`,`JSON`,`Error`
+
+测试：
+
+10个build-in(native object)对象：
+
+`Number`,`Boolean`,`String`,`Array`,`Function`,`Date`,`RegExp`,`Math`,`JSON`,`Error`
+
+4个host对象：
+
+`window`,`Arguments`,`document`,`document.body`
+
+2个基本类型：
+
+`null`,`undefined`
+
+
+```javascript
+var toString = Object.prototype.toString;
+
+toString.call(1); // [object Number]
+toString.call(NaN); // [object Number]
+toString.call(new Number(1)); // [object Number]
+
+toString.call(false); // [object Boolean]
+toString.call(new Boolean(true)); // [object Boolean]
+
+toString.call('abc'); // [object String]
+toString.call(new String('abc')); // [object String]
+
+toString.call(new Array()); // [object Array]
+toString.call([]); // [object Array]
+
+toString.call(/\d/); // [object RegExp]
+toString.call(new RegExp("a")); // [object RegExp];
+
+toString.call(Math); // [object Math]
+toString.call(JSON); // [object JSON]
+toString.call(function(){}); // [object Function]
+toString.call(new Error); // [object Error]
+toString.call(new Date);// [object Date]
+
+
+toString.call(window); // [onject Object];
+toString.call(arguments); // [onject Object];
+toString.call(document); // [onject Object];
+toString.call(document.body); // [onject Object];
+
+
+toString.call(null); // [onject Object];
+toString.call(undefined); // [onject Object];
+```
+
+
+
+
+
+
