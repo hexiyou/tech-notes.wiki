@@ -22,12 +22,17 @@ t.call("defg"); // 4
 
 ```
 
-> 如果通过 obj[object] 来调用一个成员的话，js引擎会调用 ToString(object)，把object指向的对象转成一个字符串
+### 2. 方括号访问属性的转换问题
+
+如果通过 obj[object] 来调用一个成员的话，js引擎会调用 ToString(object)，把object指向的对象转成一个字符串
 
 ```javascript
 var str = new String("aabbcc");
+
 var aabbcc = "我是aabbcc";
-window[a]; // 我是aabbcc
+
+// 会把str对象转成字符串。所以可以正确地得到结果
+window[str]; // 我是aabbcc
 ```
 
  
