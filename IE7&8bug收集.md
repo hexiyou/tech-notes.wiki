@@ -1,4 +1,4 @@
-1. window比较 
+### 1. window比较 
 
 ```javascript
    window == window.window // true
@@ -13,7 +13,7 @@
 
 > 与标准的区别：在标准下，4个test都返回true
 
-2. toString的返回结果
+### 2. toString的返回结果
 
 > 12个build-in对象：`Global`,`Object`,`Number`,`Boolean`,`String`,`Array`,`Function`,`Date`,`RegExp`,`Math`,`JSON`,`Error`
 
