@@ -68,7 +68,7 @@ toString.call(null); // [onject Object];
 toString.call(undefined); // [onject Object];
 ```
 
-
+结论：10个build-in对象返回结果与标准浏览器一致，但是host对象在IE8-下统一返回[object Object]，同时`null`,`undefined`也返回[object Object]
 
 
 
