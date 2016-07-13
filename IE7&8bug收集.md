@@ -71,5 +71,20 @@ toString.call(undefined); // [onject Object];
 结论：10个build-in对象返回结果与标准浏览器一致，但是host对象在IE8-下统一返回[object Object]，同时`null`,`undefined`也返回[object Object]
 
 
+### 3. window == document 和 document == windpw
+
+IE678下有一个神奇的特性：
+ window == document 为true
+ document == window 竟然为false
+
+所以可以利用这个神奇特性做一些事情，例如判断浏览器是不是IE8-
+
+```javascript
+var isIE8Low = function(){
+  return window == document && document != window;
+}
+```
+
+
 
 
