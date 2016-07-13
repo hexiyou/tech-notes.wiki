@@ -74,7 +74,9 @@ toString.call(undefined); // [onject Object];
 ### 3. window == document 和 document == windpw
 
 IE678下有一个神奇的特性：
+
  window == document 为true
+
  document == window 竟然为false
 
 所以可以利用这个神奇特性做一些事情，例如判断浏览器是不是IE8-
