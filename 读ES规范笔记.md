@@ -8,6 +8,8 @@ Function (p1, p2, … , pn, body)
 
 创建并返回一个新函数对象，它仿佛是用相同参数给标准内置构造器 Function (15.3.2.1). 用一个 new 表达式创建的。
 
+笔记：由于Function和new Function的结果是完全一样的，所以，可以省略掉new 来创建一个Function对象
+
 ### 二、in 操作符
 
  产生式 RelationalExpression : RelationalExpression in ShiftExpression 按照下面的过程执行 :
@@ -24,3 +26,5 @@ Function (p1, p2, … , pn, body)
 这是一个所有对象（native object 和 host object）都要实现的属性
 
 返回一个 Boolean 值，说明对象是否含有给定名称的属性。
+
+笔记：可以看到，关于in操作符，并没有说可遍历属性的事儿，所以，in操作符是不管这个属性可不可遍历，不管这个属性是自有属性还是继承属性，都会被in操作符检索出来
