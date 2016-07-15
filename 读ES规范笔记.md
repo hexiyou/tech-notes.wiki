@@ -38,7 +38,7 @@ var p = new Person('李彦峰');
 Object.defineProperty(p,'qq',{value:455322185});// 定义一个不可遍历属性age
 Student.prototype = p // Student继承Person的一个实例
 Object.defineProperty(s,'age',{value:23});// 定义一个不可遍历属性age
-
+var s = new Student;
 "name2" in s; // true
 "age" in s; // true
 "qq" in s; // true
