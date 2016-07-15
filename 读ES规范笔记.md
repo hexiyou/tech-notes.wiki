@@ -1,4 +1,4 @@
-### 一、作为函数调用 Function 构造器
+# 一、作为函数调用 Function 构造器
 
  当将 Function 作为函数来调用，而不是作为构造器，它会创建并初始化一个新函数对象。所以函数调用 Function(…) 与用相同参数的 new Function(…) 表达式创建的对象相同。
 
@@ -10,7 +10,7 @@ Function (p1, p2, … , pn, body)
 
 > 笔记：由于Function和new Function的结果是完全一样的，所以，可以省略掉new 来创建一个Function对象
 
-### 二、in 操作符
+# 二、in 操作符
 
  产生式 RelationalExpression : RelationalExpression in ShiftExpression 按照下面的过程执行 :
 
@@ -28,3 +28,18 @@ Function (p1, p2, … , pn, body)
 返回一个 Boolean 值，说明对象是否含有给定名称的属性。
 
 > 笔记：可以看到，关于in操作符，并没有说可遍历属性的事儿，所以，in操作符是不管这个属性可不可遍历，不管这个属性是自有属性还是继承属性，都会被in操作符检索出来
+
+### 测试：
+
+```javascript
+function Person(name2){ this.name2 = name2};
+function Student(id){ this.id = 123};
+var p = new Person('李彦峰');
+Object.defineProperty(p,'qq',{value:455322185});// 定义一个不可遍历属性age
+Student.prototype = p // Student继承Person的一个实例
+Object.defineProperty(s,'age',{value:23});// 定义一个不可遍历属性age
+
+"name2" in s; // true
+"age" in s; // true
+"qq" in s; // true
+```
