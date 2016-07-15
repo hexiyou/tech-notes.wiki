@@ -1,4 +1,4 @@
-### 作为函数调用 Function 构造器
+### 一、作为函数调用 Function 构造器
 
  当将 Function 作为函数来调用，而不是作为构造器，它会创建并初始化一个新函数对象。所以函数调用 Function(…) 与用相同参数的 new Function(…) 表达式创建的对象相同。
 
@@ -8,7 +8,7 @@ Function (p1, p2, … , pn, body)
 
 创建并返回一个新函数对象，它仿佛是用相同参数给标准内置构造器 Function (15.3.2.1). 用一个 new 表达式创建的。
 
-### in 操作符
+### 二、in 操作符
 
  产生式 RelationalExpression : RelationalExpression in ShiftExpression 按照下面的过程执行 :
 
