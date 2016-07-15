@@ -1,0 +1,26 @@
+### 作为函数调用 Function 构造器
+
+ 当将 Function 作为函数来调用，而不是作为构造器，它会创建并初始化一个新函数对象。所以函数调用 Function(…) 与用相同参数的 new Function(…) 表达式创建的对象相同。
+
+Function (p1, p2, … , pn, body)
+
+ 当以 p1, p2, … , pn, body 作为参数调用 Function 函数（这里的 n 可以是 0，也就是说没有“p”参数，这时还可以不提供 body），采用如下步骤：
+
+创建并返回一个新函数对象，它仿佛是用相同参数给标准内置构造器 Function (15.3.2.1). 用一个 new 表达式创建的。
+
+### in 操作符
+
+ 产生式 RelationalExpression : RelationalExpression in ShiftExpression 按照下面的过程执行 :
+
+1. 令 lref 为解释执行 RelationalExpression 的结果 .
+2. 令 lval 为 GetValue(lref).
+3. 令 rref 为解释执行 ShiftExpression 的结果 .
+4. 令 rval 为 GetValue(rref).
+5. 如果 Type(rval) 不是 Object ，抛出一个 TypeError 异常 .
+6. 返回以参数 ToString(lval). 调用 rval 的 [[HasProperty]] 内置方法的结果
+
+关于[[HasProperty]]:
+
+这是一个所有对象（native object 和 host object）都要实现的属性
+
+返回一个 Boolean 值，说明对象是否含有给定名称的属性。
