@@ -17,9 +17,9 @@ Function (p1, p2, … , pn, body)
 3. 令 rref 为解释执行 ShiftExpression 的结果 .
 4. 令 rval 为 GetValue(rref).
 5. 如果 Type(rval) 不是 Object ，抛出一个 TypeError 异常 .
-6. 返回以参数 ToString(lval). 调用 rval 的 [[HasProperty]] 内置方法的结果
+6. 返回以参数 ToString(lval). 调用 rval 的 `[[HasProperty]]` 内置方法的结果
 
-关于[[HasProperty]]:
+关于`[[HasProperty]]`:
 
 这是一个所有对象（native object 和 host object）都要实现的属性
 
