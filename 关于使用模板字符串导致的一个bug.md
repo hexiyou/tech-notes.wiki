@@ -52,6 +52,16 @@ babel编译出来的ES5代码如下：
   例如：
 
   ```javascript
+   /* 例子一 */
+   let prop  = 'id';
+   let sql   = `select  ${prop}  from video_table`;   // select  id  from video_table
+   let sql2  = `select "${prop}" from video_table`;   // select "id" from video_table
+   let sql3  = `select '${prop}' from video_table`;   // select 'id' from video_table
 
-
+   /* 例子二 */
+   let href = 'http://www.diaox2.com';
+   // 这种写法有问题
+   let a    = `<a href=${href}>调调</a>`;   // <a href=http://www.diaox2.com>调调</a>
+   // 这种写法没问题
+   let a2   = `<a href="${href}">调调</a>`; // <a href="http://www.diaox2.com">调调</a>
   ```
