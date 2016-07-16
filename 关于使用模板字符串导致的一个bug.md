@@ -58,10 +58,19 @@ babel编译出来的ES5代码如下：
    let sql2  = `select "${prop}" from video_table`;   // select "id" from video_table
    let sql3  = `select '${prop}' from video_table`;   // select 'id' from video_table
 
+
    /* 例子二 */
    let href = 'http://www.diaox2.com';
-   // 这种写法有问题
-   let a    = `<a href=${href}>调调</a>`;   // <a href=http://www.diaox2.com>调调</a>
-   // 这种写法没问题
-   let a2   = `<a href="${href}">调调</a>`; // <a href="http://www.diaox2.com">调调</a>
+   let a    = `<a href="${href}">调调</a>`; // <a href="http://www.diaox2.com">调调</a>
+   // 这种写法有问题。没有用（双）引号括起来。
+   let a2   = `<a href=${href}>调调</a>`;   // <a href=http://www.diaox2.com>调调</a>
+  
+
+
+   /* 例子三 */
+   let show = 'style="display:none;"';
+   let s    = `<section ${show}></section>`;   // <section style="display:none;"></section>;
+   // 下面2中写法是错误的。不应该在外面用引号括起来
+   let s2   = `<section "${show}"></section>`; // <section "style="display:none;""></section>
+   let s3   = `<section '${show}'></section>`; // <section 'style="display:none;"'></section>
   ```
