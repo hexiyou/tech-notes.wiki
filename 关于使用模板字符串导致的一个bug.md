@@ -1,3 +1,6 @@
+
+### 关于bug
+
 在开发[调调值得买活动页](http://c.diaox2.com/view/app/zdmactivity/3435973837600002.html)时，发现一个bug
 “直达链接”按钮里的文本跑出了`a标签`外
 
@@ -31,7 +34,7 @@ babel编译出来的ES5代码如下：
 <a class="through-link" href="javascript:void(0);" data-href=${buylink}>直达链接</a>
 ```
 
-这行代码中的`data-href`有问题，babel编译之后，字符串是用`''`来括住的，而`data-href`是一个属性，值是字符串
+这行代码中的`data-href`有问题，
 
 改为
 
@@ -39,3 +42,16 @@ babel编译出来的ES5代码如下：
 <a class="through-link" href="javascript:void(0);" data-href="${buylink}">直达链接</a>
 ```
 就好了
+
+### 说明
+
+  babel编译之后，字符串是用`''`来括住的，而`data-href`是一个属性，值是字符串
+
+  有一个技巧要记住：外面原先是用什么括起来的，用`${expression}`之后，外面还是要用什么括起来。
+
+  例如：
+
+  ```javascript
+
+
+  ```
