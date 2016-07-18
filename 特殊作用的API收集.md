@@ -103,3 +103,22 @@ jquery的`addClass`、`removeClass`、`toggleClass`、`hasClass`很好用？
 兼容性：IE10+支持。移动端可放心使用！
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList)
+
+### 7. innerHTML和他的朋友们
+
+```javascript
+Node.innerText   = "xxx"; // IE6+支持。产房传喜讯，FF45+终于支持了innerText
+Node.textContent = "xxx"; // IE9+支持。
+Element.outerHTML = "<p>你好<p>"; // IE6+支持。outerHTML的值会把Element本身也替换掉。
+Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
+```
+
+[Node.innerText](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/innerText)
+
+[Node.textContent](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent)
+
+[Element.outerHTM](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/outerHTML)
+
+[Element.outerText](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/outerText)
+
+[innerText和textContent的不同](http://m.jb51.net/article/25082.htm)
