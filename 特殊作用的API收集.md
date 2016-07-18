@@ -104,7 +104,7 @@ jquery的`addClass`、`removeClass`、`toggleClass`、`hasClass`很好用？
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList)
 
-### 7. innerHTML和他的朋友们
+### 7. 女士们！先生们！innerHTML和他的朋友们！
 
 ```javascript
 Node.innerText   = "xxx"; // IE6+支持。产房传喜讯，FF45+终于支持了innerText
