@@ -86,3 +86,20 @@ wrapper.normalize();
 ```
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Text/splitText](https://developer.mozilla.org/zh-CN/docs/Web/API/Text/splitText)
+
+### 5. Element.classList
+
+jquery的`addClass`、`removeClass`、`toggleClass`、`hasClass`很好用？
+
+下面的原生写法更好用！！
+
+```javascript
+　　document.body.classList.add('hasJS');
+　　document.body.classList.remove('hasJS');
+　　document.body.classList.toggle('hasJS');
+　　document.body.classList.contains('hasJS');
+```
+
+兼容性：IE10+支持。移动端可放心使用！
+
+[https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/classList)
