@@ -113,6 +113,31 @@ Element.outerHTML = "<p>你好<p>"; // IE6+支持。outerHTML的值会把Element
 Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
 ```
 
+测试：
+
+```javascript
+ <p id="friends">测试innerHTML和他的朋友们</p>
+
+<button id="innerText">innerText</button>
+<button id="textContent">textContent</button>
+<button id="outerHTML">outerHTML</button>
+<button id="outerText">outerText</button>
+
+ innerText.onclick = function(){
+    friends.innerText = "<span>你好啊span<br/>前面有个br</span>"
+ }
+ textContent.onclick = function(){
+    friends.textContent = "<span>你好啊span<br/>前面有个br</span>";
+ }
+ outerHTML.onclick = function(){
+    friends.outerHTML = "<section id='friends' class='s'>我是一个section</section>"
+ }
+ outerText.onclick = function(){
+    friends.outerText = "<span>你好啊span<br/>前面有个br</span>";
+ }
+```
+
+
 [Node.innerText](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/innerText)
 
 [Node.textContent](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent)
