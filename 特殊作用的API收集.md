@@ -115,7 +115,7 @@ Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
 
 测试：
 
-```javascript
+```html
  <p id="friends">测试innerHTML和他的朋友们</p>
 
 <button id="innerText">innerText</button>
