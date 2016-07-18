@@ -117,7 +117,7 @@ Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
 
 [Node.textContent](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/textContent)
 
-[Element.outerHTM](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/outerHTML)
+[Element.outerHTML](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/outerHTML)
 
 [Element.outerText](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/outerText)
 
