@@ -16,7 +16,7 @@ Content是资源在硬盘上的真实大小。
 
 2016-07-19更新：
 
-如果非图片和非font字体，如何计算response header的大小呢？
+如果非图片和非font字体，如何计算response headers的大小呢？
 
 可以看response headers中的 Content-Length ，这个是资源的真实走网络大小，单位是byte，
 
