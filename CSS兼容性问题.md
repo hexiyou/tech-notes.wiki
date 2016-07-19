@@ -1,4 +1,4 @@
-1.  IOS8.X下，用CSS3需要写前缀
+### 1.  IOS8.X下，用CSS3需要写前缀
 
    在做开发时，写css3属性时，不要忘记写-webkit-前缀
 
@@ -16,7 +16,7 @@ transform: translateX(-50%);
 transform: translateX(-50%);
 
 
-2.  IOS8.X下，有margin折叠的问题
+### 2.  IOS8.X下，有margin折叠的问题
 
 
-3.  IOS8.X下，浮动元素必须设置成display:block
+###　3.  IOS8.X下，浮动元素必须设置成display:block
