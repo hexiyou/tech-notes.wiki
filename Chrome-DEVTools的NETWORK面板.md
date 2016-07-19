@@ -20,7 +20,7 @@ Content是资源在硬盘上的真实大小。
 
 可以看response headers中的 Content-Length ，这个是资源的真实走网络大小，单位是byte，
 
-response headers = Content-Length - size 
+response headers = size - Content-Length
 
 :100: 
 
