@@ -18,5 +18,4 @@ transform: translateX(-50%);
 
 ### 2.  IOS8.X下，有margin折叠的问题
 
-
-###　3.  IOS8.X下，浮动元素必须设置成display:block
+### 3.  IOS8.X下，浮动元素必须设置成display:block
