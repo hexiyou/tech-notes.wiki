@@ -14,6 +14,14 @@ Content是资源在硬盘上的真实大小。
 
 但若是图片或font字体，那么`GZIP`压缩不起作用，此时有`size = content + response header`，所以有`size > content`，可以认为`size - content`等于`response header`
 
+2016-07-19更新：
+
+如果非图片和非font字体，如何计算response header的大小呢？
+
+可以看response headers中的 Content-Length ，这个是资源的真实走网络大小，单位是byte，
+
+response headers = Content-Length - size 
+
 :100: 
 
 ***
