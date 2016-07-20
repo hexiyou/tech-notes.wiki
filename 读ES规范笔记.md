@@ -96,3 +96,21 @@ Object返回该对象的默认值。（调用该对象的内部方法`[[DefaultV
 >  注：此处有个例外，即Date类型的对象，它会先调用toString()方法.
 
 
+# 四、加号运算符 ( + )
+
+  The addition operator either performs string concatenation or numeric addition.
+
+ 产生式 AdditiveExpression : AdditiveExpression + MultiplicativeExpression 按照下面的过程执行 :
+
+令 lref 为解释执行 AdditiveExpression 的结果 .
+令 lval 为 GetValue(lref).
+令 rref 为解释执行 MultiplicativeExpression 的结果 .
+令 rval 为 GetValue(rref).
+令 lprim 为 ToPrimitive(lval).
+令 rprim 为 ToPrimitive(rval).
+如果 Type(lprim) 为 String 或者 Type(rprim) 为 String，则： 返回由 ToString(lprim) 和 ToString(rprim) 连接而成的字符串
+返回将加法运算作用于 ToNumber(lprim) 和 ToNumber(rprim) 的结果。参见 11.6.3 后的注解。
+ 在步骤5和6中的ToPrimitive调用没有提供hint，除了Date对象之外所有ECMAScript对象将缺少hint的情况当做Number处理；Date对象将缺少hint的情况当做hint为字符串。宿主对象可能将缺少hint的情况当做别的处理。
+
+ 步骤7与关系运算符比较算法中的步骤3不同，它使用逻辑或运算符而不是逻辑与运算符
+
