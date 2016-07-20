@@ -44,49 +44,51 @@ Object.defineProperty(s,'age',{value:23});// 定义一个不可遍历属性age
 
 三、ToPrimitive(obj)抽象操作
 
-Object返回该对象的默认值。（调用该对象的内部方法[[DefaultValue]]一樣）。
-  [[DefaultValue]]	SpecOp (Hint) → primitive	Hint 是一个字符串。返回对象的默认值
-  所有对象（包括宿主对象）必须实现表 8 中列出的所有内部属性。然而，对某些对象的 [[DefaultValue]] 内部方法，可以简单的抛出 TypeError 异常。
+Object返回该对象的默认值。（调用该对象的内部方法`[[DefaultValue]]`一樣）。
 
-   当用字符串 hint 调用 O 的 [[DefaultValue]] 内部方法，采用以下步骤：
+  `[[DefaultValue]]`	SpecOp (Hint) → primitive	Hint 是一个字符串。返回对象的默认值
 
-令 toString 为用参数 "toString" 调用对象 O 的 [[Get]] 内部方法的结果。
+  所有对象（包括宿主对象）必须实现表 8 中列出的所有内部属性。然而，对某些对象的 `[[DefaultValue]]` 内部方法，可以简单的抛出 TypeError 异常。
 
-如果 IsCallable(toString) 是 true，则
+   当用字符串 hint 调用 O 的 `[[DefaultValue]]` 内部方法，采用以下步骤：
 
-令 str 为用 O 作为 this 值，空参数列表调用 toString 的 [[Call]] 内部方法的结果。
-
-如果 str 是原始值，返回 str。
-
-令 valueOf 为用参数 "valueOf" 调用对象 O 的 [[Get]] 内部方法的结果。
-
-如果 IsCallable(valueOf) 是 true，则
-令 val 为用 O 作为 this 值，空参数列表调用 valueOf 的 [[Call]] 内部方法的结果。
-如果 val 是原始值，返回 val。
-抛出一个 TypeError 异常。
- 当用数字 hint 调用 O 的 [[DefaultValue]] 内部方法，采用以下步骤：
-
-令 valueOf 为用参数 "valueOf" 调用对象 O 的 [[Get]] 内部方法的结果。
-
-如果 IsCallable(valueOf) 是 true，则
-
-令 val 为用 O 作为 this 值，空参数列表调用 valueOf 的 [[Call]] 内部方法的结果。
-
-如果 val 是原始值，返回 val。
-
-令 toString 为用参数 "toString" 调用对象 O 的 [[Get]] 内部方法的结果。
+令 toString 为用参数 "toString" 调用对象 O 的 `[[Get]]` 内部方法的结果。
 
 如果 IsCallable(toString) 是 true，则
 
-令 str 为用 O 作为 this 值，空参数列表调用 toString 的 [[Call]] 内部方法的结果。
+令 str 为用 O 作为 this 值，空参数列表调用 toString 的 `[[Call]]` 内部方法的结果。
+
+如果 str 是原始值，返回 str。
+
+令 valueOf 为用参数 "valueOf" 调用对象 O 的 `[[Get]]` 内部方法的结果。
+
+如果 IsCallable(valueOf) 是 true，则
+令 val 为用 O 作为 this 值，空参数列表调用 valueOf 的 `[[Call]]` 内部方法的结果。
+如果 val 是原始值，返回 val。
+抛出一个 TypeError 异常。
+ 当用数字 hint 调用 O 的 `[[DefaultValue]]` 内部方法，采用以下步骤：
+
+令 valueOf 为用参数 "valueOf" 调用对象 O 的 `[[Get]]` 内部方法的结果。
+
+如果 IsCallable(valueOf) 是 true，则
+
+令 val 为用 O 作为 this 值，空参数列表调用 valueOf 的 `[[Call]]` 内部方法的结果。
+
+如果 val 是原始值，返回 val。
+
+令 toString 为用参数 "toString" 调用对象 O 的 `[[Get]]` 内部方法的结果。
+
+如果 IsCallable(toString) 是 true，则
+
+令 str 为用 O 作为 this 值，空参数列表调用 toString 的 `[[Call]]` 内部方法的结果。
 
 如果 str 是原始值，返回 str。
 
 抛出一个 TypeError 异常。
 
- 当不用 hint 调用 O 的 [[DefaultValue]] 内部方法，O 是 Date 对象的情况下仿佛 hint 是字符串一样解释它的行为，除此之外仿佛 hint 是数字一样解释它的行为。
+ 当不用 hint 调用 O 的 `[[DefaultValue]]` 内部方法，O 是 Date 对象的情况下仿佛 hint 是字符串一样解释它的行为，除此之外仿佛 hint 是数字一样解释它的行为。
 
- 上面说明的 [[DefaultValue]] 在原生对象中只能返回原始值。如果一个宿主对象实现了它自身的 [[DefaultValue]] 内部方法，那么必须确保其 [[DefaultValue]] 内部方法只能返回原始值。
+ 上面说明的 `[[DefaultValue]]` 在原生对象中只能返回原始值。如果一个宿主对象实现了它自身的 `[[DefaultValue]]` 内部方法，那么必须确保其 `[[DefaultValue]]` 内部方法只能返回原始值。
 
 
 
