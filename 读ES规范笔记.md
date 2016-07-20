@@ -42,7 +42,7 @@ Object.defineProperty(s,'age',{value:23});// 定义一个不可遍历属性age
 "qq" in s; // true
 ```
 
-三、ToPrimitive(obj)抽象操作
+# 三、ToPrimitive(obj)抽象操作
 
 Object返回该对象的默认值。（调用该对象的内部方法`[[DefaultValue]]`一樣）。
 
