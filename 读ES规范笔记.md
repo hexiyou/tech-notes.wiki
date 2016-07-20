@@ -46,4 +46,6 @@ Object.defineProperty(s,'age',{value:23});// 定义一个不可遍历属性age
 
 三、ToPrimitive(obj)抽象操作
 
-先计算`obj.valueOf()`，如果结果是原始值，则返回此结果；否则计算`obj.toString()`，如果值是原始值，则返回此结果，否则抛出异常
+先计算`obj.valueOf()`，如果结果是原始值，则返回此结果；否则计算`obj.toString()`，如果值是原始值，则返回此结果，否则抛出异常。
+
+注：此处有个例外，即Date类型的对象，它会先调用toString()方法.
