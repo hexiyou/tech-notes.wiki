@@ -66,7 +66,9 @@ Object返回该对象的默认值。（调用该对象的内部方法`[[DefaultV
 令 val 为用 O 作为 this 值，空参数列表调用 valueOf 的 `[[Call]]` 内部方法的结果。
 如果 val 是原始值，返回 val。
 抛出一个 TypeError 异常。
- 当用数字 hint 调用 O 的 `[[DefaultValue]]` 内部方法，采用以下步骤：
+
+
+当用数字 hint 调用 O 的 `[[DefaultValue]]` 内部方法，采用以下步骤：
 
 令 valueOf 为用参数 "valueOf" 调用对象 O 的 `[[Get]]` 内部方法的结果。
 
