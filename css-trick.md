@@ -8,3 +8,9 @@
   margin: 0 auto;
 }
 ```
+
+### 1. 隐藏滚动条，但是可滚动
+
+```css
+::-webkit-scrollbar{width:0px};
+```
