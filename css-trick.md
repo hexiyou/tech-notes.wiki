@@ -1,4 +1,4 @@
-1、fixed元素居中
+### 1. fixed元素居中
 
 ```css
 .fixed{
