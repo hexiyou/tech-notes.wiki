@@ -10,60 +10,7 @@
 
 目前完成了 `图片全屏查看`
 
-```css
-.swipe-overlay{
-    position: fixed;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-
-    // background-color: rgba(51,51,51,1);
-    background-color: #333;
-    z-index: -1;
-    opacity: 0;
-    transition: all .2s ease-in-out;
-    overflow: hidden;
-  }
-
-.swipe-overlay-show{
-  z-index: 9999;
-  // background-color: rgba(51,51,51,1);
-  opacity: 1;
-}
-
-.swipe-overlay ul{
-    width: 100%;
-    height: 100%;
-    overflow: hidden;
-}
-
-.swipe-overlay ul li{
-    display: flex;
-    height: 100%;
-    width: 100%;
-    justify-content:center;
-    align-items:center;
-    overflow: hidden;
-    position:absolute;
-}
-
-// .swipe-overlay ul li img{
-//     width: auto;
-//     height: auto;
-// }
-
-.swipe-overlay-index-and-length{
-  position: fixed;
-  font-size: 12px;
-  color:#fff;
-  z-index: 10000;
-  bottom: 12px;
-  left: 12px;
-  width: 100%;
-}
-```
-
+### javascript
 
 ```javascript
 /*
@@ -527,3 +474,61 @@
 
 
 ```
+
+### css
+
+```css
+.swipe-overlay{
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+
+    // background-color: rgba(51,51,51,1);
+    background-color: #333;
+    z-index: -1;
+    opacity: 0;
+    transition: all .2s ease-in-out;
+    overflow: hidden;
+  }
+
+.swipe-overlay-show{
+  z-index: 9999;
+  // background-color: rgba(51,51,51,1);
+  opacity: 1;
+}
+
+.swipe-overlay ul{
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+.swipe-overlay ul li{
+    display: flex;
+    height: 100%;
+    width: 100%;
+    justify-content:center;
+    align-items:center;
+    overflow: hidden;
+    position:absolute;
+}
+
+// .swipe-overlay ul li img{
+//     width: auto;
+//     height: auto;
+// }
+
+.swipe-overlay-index-and-length{
+  position: fixed;
+  font-size: 12px;
+  color:#fff;
+  z-index: 10000;
+  bottom: 12px;
+  left: 12px;
+  width: 100%;
+}
+```
+
+
