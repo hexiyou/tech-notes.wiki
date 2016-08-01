@@ -27,12 +27,28 @@
 *
 */
 
-(function(){
-    'use strict';
-    // 全局变量
-    var win = window;
+(function( global, factory){
 
-    var doc = document;
+  'use strict';
+  // UMD setting
+  if ( typeof module === "object" && typeof module.exports === "object" ) {
+      module.exports = global.document ?
+          factory( global, true ) :
+          function( w ) {
+              if ( !w.document ) {
+                  throw new Error( "Imager requires a window with a document");
+              }
+              return factory( w );
+          };
+  } else {
+      factory( global );
+  }
+
+})( typeof window !== 'undefined' ? window : this, function(window, noGlobal){
+
+    'use strict';
+
+    var doc = window.document;
 
     var body = doc.body;
 
@@ -100,6 +116,14 @@
 
    });
 
+   function getFirstOrAll(arr){
+     if(arr && arr.length === 1){
+       return arr[0];
+     }else {
+       return arr;
+     }
+   }
+
    /**
     * @param  {[String]} id
     * @return {[object Element]}
@@ -107,14 +131,25 @@
    function getById(id) {
      return doc.getElementById(id);
    }
+
    /**
     * @param  {[String]} calssName
     * @param  {[object Node]} parent
     * @return {[object HTMLCollection]}   [类数组]
     */
    function getByClass(calssName, p) {
-     return (p || doc).getElementsByClassName(calssName);
+     return getFirstOrAll( (p || doc).getElementsByClassName(calssName) );
    }
+
+   /**
+    * @param  {[String]} calssName
+    * @param  {[object Node]} parent
+    * @return {[object HTMLCollection]}   [类数组]
+    */
+   function getByTag(calssName, p) {
+     return getFirstOrAll( (p || doc).getElementsByTagName(calssName) );
+   }
+
    /**
     * @param  {[String]} tagName
     * @param  {[object Node]} parent
@@ -141,7 +176,7 @@
    // util.js
    // 支持UMD
    function addEvent(element, type, fn, capture){
-        element.addEventListener(type, fn, capture == void 0 ? false : capture); //eslint-disable-line
+        element.addEventListener(type, fn, isNullOrUndefined(capture) ? false : capture); //eslint-disable-line
    }
 
    // function removeEvent(element, type, fn){
@@ -159,8 +194,12 @@
         return doc.createElement(tag);
    }
 
+   function isNullOrUndefined(un){
+      return un == void 0;
+   }
+
    function clone(element, deep){
-     return element.cloneNode( deep == void 0 ? false : deep); //eslint-disable-line
+     return element.cloneNode( isNullOrUndefined(deep) ? false : deep); //eslint-disable-line
    }
 
    function cssPrefix(key, value){
@@ -186,7 +225,7 @@
    }
 
    function getStyle(element, style){
-     return win.getComputedStyle(element, null)[style];
+     return window.getComputedStyle(element, null)[style];
    }
 
    function doNothing(event){
@@ -208,9 +247,9 @@
 
         this.index = 0;
 
-        this.iw = win.innerWidth;
+        this.iw = window.innerWidth;
 
-        this.ih = win.innerHeight;
+        this.ih = window.innerHeight;
         // 屏幕宽高比
         this.radio = this.iw / this.ih;
         // 创建基础容器
@@ -225,7 +264,7 @@
 
         createView: function(){
           // 最外层容器
-          var wrapper = getById(this.prefix) || getByClass(this.prefix)[0];
+          var wrapper = getById(this.prefix) || getByClass(this.prefix);
           var ul;
           if(!wrapper){
             // 列表容器
@@ -246,7 +285,7 @@
 
           this.wrapper = wrapper;
 
-          this.ul = ul || getByClass(this.prefix + '-list', this.wrapper)[0];
+          this.ul = ul || getByClass(this.prefix + '-list', this.wrapper);
         },
 
         init: function(){
@@ -279,8 +318,8 @@
                         }
                     }
 
-                    getByClass(self.prefix + '-index')[0].text(self.index + 1);
-                    getByClass(self.prefix + '-length')[0].text(self.length);
+                    getByClass(self.prefix + '-index').text(self.index + 1);
+                    getByClass(self.prefix + '-length').text(self.length);
 
                     if(self.ul.children.length > 0 ){
                         for(var i = 0, img; img = self.swipeImgs[i++]; ){ //eslint-disable-line
@@ -399,29 +438,38 @@
                 // 屏幕的 1/5 为边界
                 var boundary = self.iw / 5;
 
+                console.log(boundary);
+
+                console.log(self.offsetX);
+
                 var endTime = +new Date();
 
-                // 快操作
+                console.log('时间间隔：',endTime - self.startTime );
+                // 慢操作
                 if(endTime - self.startTime > 700){
 
                     if( self.offsetX >= boundary ){
+                        console.log('慢操作，大于等于');
                         // 进入上一页
                         self.go(-1);
                     }else if(self.offsetX < boundary){
+                        console.log('慢操作，小于等于');
                         // 进入下一页
                         self.go(1);
                     }else{
                         // 偏移太小，留在本页
                         self.go();
                     }
-                }else{ // 慢操作
+                }else{ // 快操作
 
                     if( self.offsetX >= 50 ){
                         // 进入上一页
                         self.go(-1);
+                        console.log('快操作，大于等于');
                     }else if(self.offsetX < -50){
                         // 进入下一页
                         self.go(1);
+                        console.log('快操作，小于等于');
                     }else{
                         // 偏移太小，留在本页
                         self.go();
@@ -438,46 +486,72 @@
         },
 
         go: function(dir){
+
             dir = dir || 0;
+
             var lis = this.ul.children;
+
             var nindex = this.index + dir;
+
             var length = this.length;
             // 索引超出处理
             if( nindex > length - 1 ){
+
                 nindex = length - 1;
+
             }else if( nindex < 0){
+
                 nindex = 0;
+
             }
 
-            this.index = nindex;
-            getByClass( this.prefix + '-index', this.wrapper)[0].text(nindex + 1);
+
+            getByClass( this.prefix + '-index', this.wrapper).text(nindex + 1);
 
             var transition = cssPrefix('transition', 'all .2s ease-out');
 
+            lis[this.index].style.cssText = cssPrefix('transform', 'translate3d(0,0,0)') + transition;
+            
             lis[nindex].style.cssText = cssPrefix('transform', 'translate3d(0,0,0)') + transition;
+            
             var p = nindex - 1;
+            
             var n = nindex + 1;
+            
             if( p >= 0){
                 lis[p].style.cssText = cssPrefix('transform', 'translate3d(' + (-this.iw) + 'px,0,0)') + transition;
             }
             if( n <= length - 1){
                 lis[n].style.cssText = cssPrefix('transform', 'translate3d(' + (this.iw) + 'px,0,0)') + transition;
             }
+
+            this.index = nindex;
+
         }
 
    });
 
-   if( body.hasAttribute('data-img-swipe-on') ){
-     new Swipe(); //eslint-disable-line
-
-   }else{
-
-     win.Swipe = Swipe;
-
+  
+   function Imager(){
+     var swipe = new Swipe();
+     Imager = function(){
+      return swipe;
+     }
+     return swipe;
    }
 
-}());
+   if( !noGlobal ){
+      window.Imager = Imager;
+   }
 
+   if( body.hasAttribute('data-img-swipe-on') ){
+      Imager();
+      getByTag('img')[0].click();
+   }
+
+   return Imager;
+
+});
 
 ```
 
