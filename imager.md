@@ -392,17 +392,17 @@
 
             var endHandler = function(){
 
-                if( Math.abs(self.offsetX) < 2){
+                if( Math.abs(self.offsetX) < 1){
                     return;
                 }
 
-                // 屏幕的 1/6 为边界
-                var boundary = self.iw / 6;
+                // 屏幕的 1/5 为边界
+                var boundary = self.iw / 5;
 
                 var endTime = +new Date();
 
                 // 快操作
-                if(endTime - self.startTime > 800){
+                if(endTime - self.startTime > 700){
 
                     if( self.offsetX >= boundary ){
                         // 进入上一页
