@@ -195,7 +195,8 @@
    }
 
    function isNullOrUndefined(un){
-      return un == void 0;
+      // return un == void 0;
+      return un == null;
    }
 
    function clone(element, deep){
