@@ -152,7 +152,7 @@ Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
 ### 8. 取得图片原始的宽高
 
 ```javascript
-img{
+#img1{
   width:100px;
   height:100px;
 }
