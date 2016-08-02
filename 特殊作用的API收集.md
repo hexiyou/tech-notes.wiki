@@ -147,3 +147,28 @@ Element.outerText = "xxx"; // IE6+支持。但是FF不支持。
 [Element.outerText](https://developer.mozilla.org/zh-CN/docs/Web/API/HTMLElement/outerText)
 
 [innerText和textContent的不同](http://m.jb51.net/article/25082.htm)
+
+
+### 8. 取得图片原始的宽高
+
+```html
+img{
+  width:100px;
+  height:100px;
+}
+<img src="//a.diaox2.com/cms/sites/default/files/20160731/798789797878.jpg" id="img1">
+
+img1.naturalWidth  // 640px
+img1.naturalHeight // 416px
+
+img1.width // 100px
+img1.width // 100px
+
+<img src="//search.image.alimmdn.com/339926/f9de2106a8e50e1eff871720cc76d4ae1a7746b6afb585bdfe42f794@188w_188h_1e%7C188x188-5rc" width="200" height="150" id="img2">
+
+img2.naturalWidth  // 188px
+img2.naturalHeight // 188px
+
+img2.width // 200px
+img2.width // 150px
+```
