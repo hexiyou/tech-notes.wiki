@@ -27,6 +27,7 @@
 *
 */
 
+
 (function( global, factory){
 
   'use strict';
@@ -304,9 +305,8 @@
             var self = this;
 
             addEvent(body, self.event, function(e){
-
-                doNothing(e);
-
+                // 不阻止，否则会影响点击锚点
+                // doNothing(e);
                 var target = e.target;
                 if(target.hasAttribute(self.flag)){
 
@@ -401,6 +401,7 @@
             var self = this;
 
             var startHandler = function(e){
+
                 self.startX = e.touches[0].pageX;
 
                 self.offsetX = 0;
@@ -409,8 +410,6 @@
             };
 
             var moveHandler = function(e){
-
-                doNothing(e);
 
                 self.offsetX = e.touches[0].pageX - self.startX;
 
@@ -432,32 +431,35 @@
 
             var endHandler = function(){
 
-                if( Math.abs(self.offsetX) < 1){
+                if( self.offsetX === 0 ){
                     return;
                 }
 
                 // 屏幕的 1/5 为边界
                 var boundary = self.iw / 5;
 
-                console.log(boundary);
-
-                console.log(self.offsetX);
-
                 var endTime = +new Date();
-
-                console.log('时间间隔：',endTime - self.startTime );
+                // offsetX 左负，右正，左下(一页)，右上(一页)
                 // 慢操作
                 if(endTime - self.startTime > 700){
-
-                    if( self.offsetX >= boundary ){
-                        console.log('慢操作，大于等于');
+                    // 向右滑动
+                    if( self.offsetX >= boundary ){ // case 1
                         // 进入上一页
                         self.go(-1);
-                    }else if(self.offsetX < boundary){
-                        console.log('慢操作，小于等于');
+                    // }else if(self.offsetX < boundary){ // case 2 bug
+                    // 向左滑动
+                    }else if(self.offsetX < -boundary){ // case 2 bug already fixed
+                        // bug描述
+                        // 如果是向右滑动一段很小的距离，offsetX是一个很小的正数，
+                        // 此时offsetX显然是小于boundary的
+                        // 此时期望走 case 3 ，即留在本页，但却走了case2，即进入下一页
+                        // 本来case2 是向左滑动的case，但是boundary前忘写了符号，所以就出现了这个
+                        // 困扰我2天的bug
+                        // 这个bug只有在慢操作下才会触发
+                        // 因为快操作向左滑动的case 已经有符号
                         // 进入下一页
                         self.go(1);
-                    }else{
+                    }else{ // case 3
                         // 偏移太小，留在本页
                         self.go();
                     }
@@ -466,11 +468,9 @@
                     if( self.offsetX >= 50 ){
                         // 进入上一页
                         self.go(-1);
-                        console.log('快操作，大于等于');
                     }else if(self.offsetX < -50){
                         // 进入下一页
                         self.go(1);
-                        console.log('快操作，小于等于');
                     }else{
                         // 偏移太小，留在本页
                         self.go();
@@ -533,24 +533,24 @@
    });
 
   
-   function Imager(){
+   function imager(){
      var swipe = new Swipe();
-     Imager = function(){
+     imager = function(){
       return swipe;
      }
      return swipe;
    }
 
    if( !noGlobal ){
-      window.Imager = Imager;
+      window.imager = imager;
    }
 
    if( body.hasAttribute('data-img-swipe-on') ){
-      Imager();
-      getByTag('img')[0].click();
+      imager();
+      // getByTag('img')[0].click();
    }
 
-   return Imager;
+   return imager;
 
 });
 
