@@ -1,5 +1,5 @@
 ```javascript
- /**
+  /**
   * 前端异常监控
   */
  (function(window) {
@@ -20,7 +20,7 @@
     */
      // TODO: 作为上报组件的一个功能。简化成只支持JSONP即可
      // 这样就支持IE8+以上的上报了。
-     function ajax(opts) {
+     function request(opts) {
          var xhr, // 获取ajax对象
              method = opts.type || "GET", // 默认是GET方式
              async = true, // 默认是异步
@@ -226,7 +226,7 @@
                  err.colno = msg.colno || '';
              }
              console.log('触发主动上报error' + JSON.stringify(err));
-             // request('//120.13.22.23/error_reciver', JSON.stringify(error));
+             // request({url:'//120.27.45.36/error_reciver', data:JSON.stringify(error)};
          }
 
          function warnHook(msg) {
@@ -234,13 +234,11 @@
                  "type": "warn",
                  "message": "msg"
              }));
-             // request('//120.13.22.23/error_reciver', JSON.stringify({
-             //     type: 'warn',
-             //     message: msg
-             // }));
+             // request({url:'//120.27.45.36/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
          }
 
          var console = window.console;
+
          if (console) {
              var oError = console.error;
              var oWarn = console.warn;
@@ -288,7 +286,7 @@
          }
          console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
          // e.preventDefault(); // 不报错
-         // request('//120.13.22.23/error_reciver', error);
+         // request({url:'//120.27.45.36/error_reciver'});
      });
 
      addEvent(window, 'load', function() {
