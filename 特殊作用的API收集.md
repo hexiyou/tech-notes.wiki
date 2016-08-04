@@ -172,3 +172,5 @@ img2.naturalHeight // 188px
 img2.width // 200px
 img2.width // 150px
 ```
+
+兼容性：IE9+支持
