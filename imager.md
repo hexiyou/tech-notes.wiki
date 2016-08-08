@@ -32,6 +32,7 @@
 (function(global, factory) {
 
   'use strict';
+
   // UMD setting
   if (typeof module === "object" && typeof module.exports === "object") {
     module.exports = global.document ?
@@ -185,11 +186,15 @@
   //      element.removeEventListener(type, fn);
   // }
 
-  function query(pElement) {
+  function queryFrom(pElement) {
     pElement = pElement || document;
     return function(selector) {
       return pElement.querySelectorAll(selector);
     };
+  }
+
+  function isElement(element) {
+    return element && element.nodeType;
   }
 
   function create(tag) {
@@ -293,7 +298,7 @@
 
     init: function() {
 
-      var $ = query(body);
+      var $ = queryFrom(body);
 
       var imgs = $('[' + this.flag + ']');
 
@@ -368,7 +373,7 @@
     },
     adjustImg: function(img) {
 
-      if (img && img.nodeType) {
+      if ( isElement(img) ) {
 
         var width = parseInt(getStyle(img, 'width'));
 
@@ -538,10 +543,6 @@
   
 
   // lazy-load模块
-
-  function isElement(element) {
-    return element && element.nodeType;
-  }
   // 判断一个元素是否在可视区（视口）内部
   function inViewport(element) {
     var top, scrollTop, total, offsetTop;
