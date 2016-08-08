@@ -4,7 +4,7 @@
 
 
 ```javascript
- /**
+  /**
   * 前端异常监控
   */
  /**
@@ -102,12 +102,6 @@
              obj.addEventListener(event, handler);
          } else if (obj.attachEvent) {
              obj.attachEvent('on' + event, handler);
-         } else {
-             var oldHandler = obj['on' + event];
-             obj['on' + event] = function() {
-                 oldHandler.call(obj);
-                 handler.call(obj);
-             }
          }
      }
 
@@ -132,7 +126,7 @@
                  err.lineno = msg.lineno || '';
                  err.colno = msg.colno || '';
              }
-             console.log('触发主动上报error' + JSON.stringify(err));
+             // console.log('触发主动上报error' + JSON.stringify(err));
              request({
                  url: '//120.27.45.36:3003/error_reciver',
                  data: err
@@ -144,7 +138,7 @@
                  "type": 2,
                  "message": msg || ''
              }
-             console.log('触发主动上报warn' + JSON.stringify(warn));
+             // console.log('触发主动上报warn' + JSON.stringify(warn));
              // request({url:'//120.27.45.36:3003/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
              request({
                  url: '//120.27.45.36:3003/error_reciver',
@@ -161,7 +155,7 @@
                  console.error = function(msg) {
                      try {
                          oError.call(console, msg);
-                         console.log('执行errorHook');
+                         // console.log('执行errorHook');
                          errorHook(msg);
                      } catch (e) { // 必须有参数，在IE8下会报 “缺少标识符” 错误
                          errorHook(msg);
@@ -201,7 +195,7 @@
              lineno: e.lineno,
              colno: e.colno
          }
-         console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
+         // console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
          // e.preventDefault(); // 不报错
          request({
              url: '//120.27.45.36:3003/error_reciver',
@@ -218,7 +212,7 @@
                  brokens.push(img.src);
              }
          }
-         console.log('应该上报一次，图片挂了。信息：', JSON.stringify(brokens));
+         // console.log('应该上报一次，图片挂了。信息：', JSON.stringify(brokens));
          // 图片挂了 type: 3
          var error = {
             type:3,
