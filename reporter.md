@@ -4,8 +4,14 @@
 
 
 ```javascript
-  /**
+ /**
   * 前端异常监控
+  */
+ /**
+  * 0 代码错误
+  * 1 主动上报的错误
+  * 2 主动上报的warn
+  * 3 图片挂了
   */
  (function(window) {
      'use strict';
@@ -15,7 +21,7 @@
       * 
       * 2、减少传数量，在后台拿到refer，这样发生异常的url也不用传输了
       */
-     
+
      /*
         原生ajax函数。用法与jquery ajax一致。
         author:pod4g
@@ -26,24 +32,8 @@
      // TODO: 作为上报组件的一个功能。简化成只支持JSONP即可
      // 这样就支持IE8+以上的上报了。
      function request(opts) {
-         var xhr, // 获取ajax对象
-             method = opts.type || "GET", // 默认是GET方式
-             async = true, // 默认是异步
-             cache = true, // 默认缓存ajax结果，只有在JSONP时起作用
-             contentType = opts.contentType || 'application/x-www.form-urlencoded', // 默认是表单提交数据格式
-             /*
-                一、 如果data是object，
-                    形如：
-                    data: {
-                        "aids": 110,
-                        "name":"李彦峰",
-                        "age":26
-                    }    
-                    会转成 aids=110&name=李彦峰&age=26
-                二、如果data是string
-             */
+         var
              data = opts.data || {}, // 请求参数
-             dataType = opts.dataType,
              type = function(arg) {
                  var t = typeof arg,
                      s;
@@ -76,123 +66,35 @@
                  }
                  return ret;
              };
-         if (dataType && dataType.toLowerCase() === 'jsonp') {
-             var callbackParam = opts.jsonp || "callback";
-             var callbackParamValue = opts.jsonpCallback || "__my_ajax__" + (+new Date()) + "_" + Math.floor(Math.random() * 10000);
-             var url = opts.url;
-             if (type(opts.cache) === "boolean") {
-                 cache = opts.cache;
-             }
-
-             var t = "";
-             if (cache) {
-                 t = "&_=" + (+new Date());
-             }
-             var param = prop2prame(data);
-             param = param.concat(callbackParam).concat("=").concat(callbackParamValue).concat(t);
-             if (url.indexOf('?') == -1) {
-                 param = "?" + param;
-             } else {
-                 param = "&" + param;
-             }
-             var doJSONP = function(src, success) {
-                 var __script__ = document.createElement("script");
-                 __script__.type = "text/javascript";
-                 __script__.src = src;
-                 window[callbackParamValue] = function(text) {
-                     if (type(success) === "function") {
-                         success(text);
-                     }
-                     // 执行完毕之后，抹除JSONP标记
-                     window[callbackParamValue] = undefined;
-                     document.body.removeChild(__script__);
-                 }
-                 document.body.appendChild(__script__);
-                 var timeout = opts.timeout;
-                 if (timeout > 0) {
-                     setTimeout(function() {
-                         window[callbackParamValue] = undefined;
-                         document.body.removeChild(__script__);
-                     }, timeout)
-                 }
-             }
-             doJSONP(opts.url + param, opts.success || function() {});
+         var random = Math.floor(Math.random() * 10000);
+         var callbackParam = "callback" + random;
+         var callbackParamValue = "__my_ajax__" + (+new Date()) + "_" + random;
+         var url = opts.url;
+         var param = prop2prame(data);
+         param = param.concat(callbackParam).concat("=").concat(callbackParamValue);
+         if (url.indexOf('?') == -1) {
+             param = "?" + param;
          } else {
-             xhr = new XMLHttpRequest();
-             if (opts.async != undefined) {
-                 async = opts.async;
-             }
-             var url = opts.url;
-             if (opts.cache != undefined) {
-                 cache = opts.cache;
-             }
-             if (!cache) {
-                 if (url.indexOf('?') == -1) {
-                     url += "?__my_ajax__=" + (+new Date());
-                 } else {
-                     url += "&__my_ajax__=" + (+new Date());
-                 }
-             }
-             var errorHandler = opts.error;
-             try {
-                 // console.log(opts);
-                 // 建立与服务端的连接
-                 xhr.open(method, opts.url, async);
-                 // 设置 POST 请求需要的header
-                 if (method.toUpperCase() === "POST") {
-                     xhr.setRequestHeader('Content-Type', contentType);
-                 }
-
-                 if (type(data) === "object") {
-                     data = prop2prame(data);
-                 }
-                 // 发送参数
-                 xhr.send(data);
-                 /*
-                    error回调
-                    1、XMLHttpRequest
-                    2、textStatus: "timeout", "error", "notmodified" 和 "parsererror"。
-                    3、errorThrown
-                 */
-                 var errorHandler = opts.error;
-                 var successHandler = opts.success;
-                 xhr.onreadystatechange = function() {
-                         if (xhr.readyState === 4 && xhr.status === 200) {
-                             if (successHandler && type(successHandler) === "function") {
-                                 var arg = xhr.responseText;
-                                 /*
-                                     contentType：设置request header，content-type的值
-                                     dataType：希望服务器端返回过来的值的类型（xml, json, script, html）
-                                 */
-                                 if (dataType === "json") {
-                                     arg = JSON.parse(xhr.responseText);
-                                 } else if (dataType === "text" || dataType === "html" || dataType === "script") {
-                                     arg = xhr.responseText;
-                                 } else if (dataType === "xml") {
-                                     arg = xhr.responseXML;
-                                 }
-                                 successHandler(arg);
-                             }
-                         }
-                         if (xhr.status !== 200) {
-                             errorHandler(xhr, "error", "");
-                         }
-                     }
-                     // 设置过期
-                 var timeout = opts.timeout;
-                 if (async && timeout > 0) {
-                     setTimeout(function() {
-                         errorHandler(xhr, "timeout", "");
-                         xhr.abort();
-                     }, timeout);
-                 }
-             } catch (e) {
-                 if (errorHandler && type(errorHandler) === "function") {
-                     errorHandler(xhr, "error", e);
-                 }
-             }
-
+             param = "&" + param;
          }
+         var doJSONP = function(src) {
+             var __script__ = document.createElement("script");
+             __script__.type = "text/javascript";
+             __script__.src = src;
+             window[callbackParamValue] = function(text) {
+                 // 执行完毕之后，抹除JSONP标记
+                 window[callbackParamValue] = undefined;
+                 document.body.removeChild(__script__);
+             }
+             document.body.appendChild(__script__);
+             var timeout = opts.timeout;
+             if (timeout > 0) {
+                 setTimeout(function() {
+                     document.body.removeChild(__script__);
+                 }, timeout)
+             }
+         }
+         doJSONP(opts.url + param);
      }
 
      function addEvent(obj, event, handler) {
@@ -220,7 +122,7 @@
          function errorHook(msg) {
              var type = typeof msg;
              var err = {
-                 "type": "主动上报的error"
+                 "type": 1
              }
              if (type === 'string' || type === 'number') {
                  err.message = msg;
@@ -231,15 +133,23 @@
                  err.colno = msg.colno || '';
              }
              console.log('触发主动上报error' + JSON.stringify(err));
-             // request({url:'//120.27.45.36/error_reciver', data:JSON.stringify(error)};
+             request({
+                 url: '//120.27.45.36:3003/error_reciver',
+                 data: err
+             });
          }
 
          function warnHook(msg) {
-             console.log('触发主动上报warn' + JSON.stringify({
-                 "type": "warn",
-                 "message": "msg"
-             }));
-             // request({url:'//120.27.45.36/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
+             var warn = {
+                 "type": 2,
+                 "message": msg || ''
+             }
+             console.log('触发主动上报warn' + JSON.stringify(warn));
+             // request({url:'//120.27.45.36:3003/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
+             request({
+                 url: '//120.27.45.36:3003/error_reciver',
+                 data: warn
+             });
          }
 
          var console = window.console;
@@ -251,6 +161,7 @@
                  console.error = function(msg) {
                      try {
                          oError.call(console, msg);
+                         console.log('执行errorHook');
                          errorHook(msg);
                      } catch (e) { // 必须有参数，在IE8下会报 “缺少标识符” 错误
                          errorHook(msg);
@@ -261,9 +172,9 @@
                  console.warn = function(msg) {
                      try {
                          oWarn.call(console, msg);
-                         warnHook();
+                         warnHook(msg);
                      } catch (e) { // 必须有参数，在IE8下会报 “缺少标识符” 错误
-                         warnHook();
+                         warnHook(msg);
                      }
                  }
              }
@@ -282,8 +193,9 @@
 
      addEvent(window, 'error', function(e) {
          e = e || event;
+         // 代码错误 type: 0
          var error = {
-             type: 'error',
+             type: 0,
              message: e.message,
              filename: e.filename,
              lineno: e.lineno,
@@ -291,7 +203,10 @@
          }
          console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
          // e.preventDefault(); // 不报错
-         // request({url:'//120.27.45.36/error_reciver'});
+         request({
+             url: '//120.27.45.36:3003/error_reciver',
+             data: error
+         });
      });
 
      addEvent(window, 'load', function() {
@@ -304,10 +219,15 @@
              }
          }
          console.log('应该上报一次，图片挂了。信息：', JSON.stringify(brokens));
+         // 图片挂了 type: 3
+         var error = {
+            type:3,
+            message: brokens.join(',')
+         };
+         request({
+             url: '//120.27.45.36:3003/error_reciver',
+             data: error
+         });
      });
-
-     // console.error('主动上报的error');
-     // console.warn('主动上报的warn');
-
  }(window));
 ```
