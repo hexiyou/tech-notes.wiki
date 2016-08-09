@@ -87,7 +87,7 @@ var isIE8Low = function(){
 }
 ```
 
-### 4. IE8-下无法删除window下的属性
+### 4. IE8无法删除window下的属性
 
 ```javascript
 // Known issue: Will throw 'Uncaught ReferenceError: callback_*** is not defined' error if request timeout
