@@ -87,6 +87,19 @@ var isIE8Low = function(){
 }
 ```
 
+### 4. IE8-下无法删除window下的属性
 
+```javascript
+// Known issue: Will throw 'Uncaught ReferenceError: callback_*** is not defined' error if request timeout
+function clearFunction(functionName) {
+    // IE8 throws an exception when you try to delete a property on window
+    // http://stackoverflow.com/a/1824228/751089
+    try {
+        delete window[functionName];
+    } catch (e) {
+        window[functionName] = undefined;
+    }
+}
+```
 
 
