@@ -3,7 +3,7 @@
 想要成功地使用`XDomainRequest`对象进行跨域，关键点在于要在server端设置`res.header('Access-Control-Allow-Origin','*')`
 
 
-首先，在`121.42.141.74`中，新建一个`xdr.html`：
+首先，在`阿里云4服务器`中，新建一个`xdr.html`：
 
 ```html
 <!DOCTYPE html>
@@ -73,7 +73,7 @@
 </html>
 ```
 
-然后在`120.27.45.36`中，新建一个`xdr.js`：
+然后在`阿里云5服务器`中，新建一个`xdr.js`：
 
 ```javascript
 'use strict';
