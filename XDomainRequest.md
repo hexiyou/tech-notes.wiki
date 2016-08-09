@@ -1,6 +1,6 @@
 [微软官方文档](https://msdn.microsoft.com/en-us/library/cc288060(v=VS.85).aspx)
 
-想要成功地使用`XDomainRequest`对象进行跨域，关键点在于server端要`res.header('Access-Control-Allow-Origin','*')`
+想要成功地使用`XDomainRequest`对象进行跨域，关键点在于要在server端设置`res.header('Access-Control-Allow-Origin','*')`
 
 
 首先，在`121.42.141.74`中，新建一个`xdr.html`：
