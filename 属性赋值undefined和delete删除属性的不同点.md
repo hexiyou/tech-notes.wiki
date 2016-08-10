@@ -1,4 +1,4 @@
-两者最大的不同在于：赋值undefined的话，属性还存在，还能被for in遍历到，而delete的属性无法被for in遍历到，相当于这个属性从来没有存在过（不然还要delete干嘛？）。
+两者最大的不同在于：赋值undefined的话，属性还存在，还能被for in遍历到，而delete的属性无法被for in遍历到，相当于这个属性从来没有存在过（不然delete叫delete好意思嘛？）。
 
 ```javascript
 
