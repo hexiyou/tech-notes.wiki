@@ -2,8 +2,22 @@
 
 除了监控客户端的异常之外，还监控图片404
 
+经过真机测试：
+
+IE8下可以上报0，3
+
+在IE9+及其他现代浏览器中能上报所有类型的异常
 
 ```javascript
+  /**
+  * 前端异常监控
+  */
+ /**
+  * 0 代码错误
+  * 1 主动上报的错误
+  * 2 主动上报的warn
+  * 3 图片挂了
+  */
   /**
   * 前端异常监控
   */
@@ -66,20 +80,28 @@
                  }
                  return ret;
              };
-         var random = Math.floor(Math.random() * 10000);
-         var callbackParam = "callback" + random;
-         var callbackParamValue = "__my_ajax__" + (+new Date()) + "_" + random;
+         // 尽可能地缩短传输参数。
+         // 在IE8 下的URL地址总长度为：4076，超过该长度会自动忽略后面的内容；
+         // 在firefox 25下的URL地址总长度可以达到:7530，超过该长度会访问错误；
+         // 在chrome 29.0.1547.62 的最大总长度达到:7675，超过该长度会访问错误；
+         var callbackParamValue = '_cb__' + Math.floor(Math.random() * 10000);
          var url = opts.url;
          var param = prop2prame(data);
-         param = param.concat(callbackParam).concat("=").concat(callbackParamValue);
+         // b=_cb__4553
+         // 原来key是c
+         // 导致和错误信息中的 c 即列号冲突
+         // 在server端拿到的c为["9","_cb__4553"]
+         // 导致insert到数据库中报语法错误
+         param = param.concat('b').concat('=').concat(callbackParamValue);
          if (url.indexOf('?') == -1) {
-             param = "?" + param;
+             param = '?' + param;
          } else {
-             param = "&" + param;
+             param = '&' + param;
          }
+
          var doJSONP = function(src) {
-             var __script__ = document.createElement("script");
-             __script__.type = "text/javascript";
+             var __script__ = document.createElement('script');
+             __script__.type = 'text/javascript';
              __script__.src = src;
              window[callbackParamValue] = function(text) {
                  // 执行完毕之后，抹除JSONP标记
@@ -110,21 +132,36 @@
          return type === 'function' || type === 'object';
      }
 
+     function encode(str){
+        return encodeURIComponent( str || '' );
+     }
+
+     /**
+      * 传输的参数格式为：
+      *   {
+      *     t: 0,1,2,3 // type
+      *     m: 'error info' // message
+      *     f: 'xxx.js' // filename
+      *     l: 119 // lineno
+      *     c: 120 // colno
+      *   }
+      */
+
      // hook console
      (function() {
 
          function errorHook(msg) {
              var type = typeof msg;
              var err = {
-                 "type": 1
+                 "t": 1
              }
              if (type === 'string' || type === 'number') {
-                 err.message = msg;
+                 err.m = encode(msg);
              } else if (type === 'object') {
-                 err.message = msg.message || '';
-                 err.filename = msg.filename || '';
-                 err.lineno = msg.lineno || '';
-                 err.colno = msg.colno || '';
+                 err.m = encode(msg.message);
+                 err.f = msg.filename || '';
+                 err.l = msg.lineno || '';
+                 err.c = msg.colno || '';
              }
              // console.log('触发主动上报error' + JSON.stringify(err));
              request({
@@ -135,8 +172,8 @@
 
          function warnHook(msg) {
              var warn = {
-                 "type": 2,
-                 "message": msg || ''
+                 "t": 2,
+                 "m": encode(msg)
              }
              // console.log('触发主动上报warn' + JSON.stringify(warn));
              // request({url:'//120.27.45.36:3003/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
@@ -158,7 +195,7 @@
                          // console.log('执行errorHook');
                          errorHook(msg);
                      } catch (e) { // 必须有参数，在IE8下会报 “缺少标识符” 错误
-                         errorHook(msg);
+                         // errorHook(msg);
                      }
                  }
              }
@@ -168,7 +205,7 @@
                          oWarn.call(console, msg);
                          warnHook(msg);
                      } catch (e) { // 必须有参数，在IE8下会报 “缺少标识符” 错误
-                         warnHook(msg);
+                         // warnHook(msg);
                      }
                  }
              }
@@ -185,22 +222,41 @@
      }());
 
 
-     addEvent(window, 'error', function(e) {
-         e = e || event;
+     addEvent(window, 'error', function(e, sUrl, sLine) {
+         // e = e || event;
+         // alert(e);
          // 代码错误 type: 0
-         var error = {
-             type: 0,
-             message: e.message,
-             filename: e.filename,
-             lineno: e.lineno,
-             colno: e.colno
+         // ie8-
+         var error;
+         if(
+            // ie8- 
+            typeof e === 'string'
+          ){
+            error = {
+                 t: 0,
+                 m: encode(e),
+                 l: sLine
+            }
+         } 
+          else  // w3c
+         {
+            error = {
+                 t: 0,
+                 m: encode(e.message),
+                 f: e.filename,
+                 l: e.lineno,
+                 c: e.colno
+            }
          }
+        
          // console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
          // e.preventDefault(); // 不报错
-         request({
-             url: '//120.27.45.36:3003/error_reciver',
-             data: error
-         });
+         if(error){
+            request({
+                 url: '//120.27.45.36:3003/error_reciver',
+                 data: error
+            });
+         }
      });
 
      addEvent(window, 'load', function() {
@@ -214,14 +270,16 @@
          }
          // console.log('应该上报一次，图片挂了。信息：', JSON.stringify(brokens));
          // 图片挂了 type: 3
-         var error = {
-            type:3,
-            message: brokens.join(',')
-         };
-         request({
-             url: '//120.27.45.36:3003/error_reciver',
-             data: error
-         });
+         if(brokens.length > 0 ){
+            var error = {
+                t:3,
+                m: encode(brokens.join(','))
+             };
+             request({
+                 url: '//120.27.45.36:3003/error_reciver',
+                 data: error
+             });
+         }
      });
  }(window));
 ```
