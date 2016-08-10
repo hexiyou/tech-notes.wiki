@@ -66,3 +66,11 @@ try {
   }
 }
 ```
+
+### onerror
+
+onerror 能捕获所有的异常
+
+1、SyntaxError
+2、runtime error
+3、throw error
