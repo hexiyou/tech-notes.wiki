@@ -196,3 +196,7 @@ Firefox 47+（PC、Mobile）
 [https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollingElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollingElement)
 
 [http://www.tuicool.com/articles/InMnEnI](http://www.tuicool.com/articles/InMnEnI)
+
+### 10 document.head
+
+兼容性：IE9+
