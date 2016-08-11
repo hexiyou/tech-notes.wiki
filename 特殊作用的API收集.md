@@ -180,3 +180,19 @@ img2.width // 150px
 返回当前页面中获得焦点的元素,也就是说,如果此时用户按下了键盘上某个键,会在该元素上触发键盘事件.该属性是只读的.
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Document/activeElement](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/activeElement)
+
+兼容性：无兼容性
+
+### 9. document.scrollElement
+
+取得页面的滚动元素
+
+兼容性较差：
+
+Chrome 44+（PC、Mobile）
+Safari 9+（PC、Mobile）
+Firefox 47+（PC、Mobile）
+
+[https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollingElement](https://developer.mozilla.org/en-US/docs/Web/API/Document/scrollingElement)
+
+[http://www.tuicool.com/articles/InMnEnI](http://www.tuicool.com/articles/InMnEnI)
