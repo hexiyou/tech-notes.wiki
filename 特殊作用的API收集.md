@@ -174,3 +174,9 @@ img2.width // 150px
 ```
 
 兼容性：IE9+支持
+
+### 9. document.activeElement
+
+返回当前页面中获得焦点的元素,也就是说,如果此时用户按下了键盘上某个键,会在该元素上触发键盘事件.该属性是只读的.
+
+[https://developer.mozilla.org/zh-CN/docs/Web/API/Document/activeElement](https://developer.mozilla.org/zh-CN/docs/Web/API/Document/activeElement)
