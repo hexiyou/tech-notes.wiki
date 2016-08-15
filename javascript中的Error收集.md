@@ -1,4 +1,4 @@
-## javascript中未捕获的error会阻止掉js代码继续往下执行。但是script之间是没有影响的，上一个标签发生error，不会阻止下一个script的执行（行内脚本或引入脚本都是这样的）。
+## javascript中未捕获的error会阻止掉js代码继续往下执行。但是script标签之间是没有影响的，上一个标签发生error，不会阻止下一个script的执行（行内脚本或引入脚本都是这样的）。
 
 ### 1. SyntaxError 语法错误。
 
