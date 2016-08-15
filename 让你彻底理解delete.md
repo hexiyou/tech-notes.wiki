@@ -13,7 +13,7 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
   
   ```javascript
 
-     // 直接写在全局下的代码，GLOBAL_OBJECT为window对象或global对象
+     // 下列代码是直接写在全局下的。GLOBAL_OBJECT为window对象或global对象
      var GLOBAL_OBJECT = this;
 
      var name = 'liyanfeng';
