@@ -32,6 +32,11 @@
   var a = undefinedVariable; // ReferenceError: undefinedVariable is not defined(…)
 ```
 
+ 或访问一个不存在的变量
+
+ ```javascript
+   console.log(age) // Uncaught ReferenceError: age is not defined(…)
+  ```
 
 ### 4. URIError URI错误。
 
