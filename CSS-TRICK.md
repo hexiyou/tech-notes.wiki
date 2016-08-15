@@ -14,3 +14,16 @@
 ```css
 ::-webkit-scrollbar{width:0px};
 ```
+
+### 3. 优化字体的显示效果
+
+会使得字体更加好看，经过实现，貌似是字体变的瘦了一些，颜色稍浅了一些（整体看起来更顺眼点儿）。
+使不使用这个TRICK，还需要你在项目里实验一下看看效果再决定。
+
+```css
+html{
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-font-smoothing: antialiased;
+   text-rendering: optimizeLegibility;
+}
+```
