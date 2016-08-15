@@ -3,13 +3,13 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
 下面我就系统地梳理一下delete相关的知识，希望你看完这篇文章能够彻底理解delete。
 
 
-# 一、什么是delete
+# 1、什么是delete
 
   delete是javascript中的一个关键字，同时也跟typeof、void一样是运算符，其返回值为Boolean类型。
   
   它用于  **[从对象中删除一个属性，或从数组中移除一个元素。](https://msdn.microsoft.com/zh-cn/library/2b2z052x(v=vs.94).aspx)**
 
-# 二、从一个问题看delete
+# 2、从一个问题看delete
   
   ```javascript
 
@@ -34,6 +34,10 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
   上述代码中，name和age都是全局变量，但是为什么name不能被删除，而age能被删除呢？
 
   
+## 2.1 可执行的代码类型
+    
+
+
 
 
 
