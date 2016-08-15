@@ -9,7 +9,27 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
   
   它用于  **[从对象中删除一个属性，或从数组中移除一个元素。](https://msdn.microsoft.com/zh-cn/library/2b2z052x(v=vs.94).aspx)**
 
+# 二、从一个问题看delete
+  
+  ```javascript
 
+     var GLOBAL_OBJECT = this;
+
+     var name = 'liyanfeng';
+
+     delete name; // false
+
+     console.log(name); // liyanfeng
+
+ 
+     GLOBAL_OBJECT.age = 26;
+
+     delete age; // true
+
+     console.log(age); // undefined
+     
+   
+  ```
 
 
 
