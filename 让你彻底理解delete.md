@@ -13,6 +13,7 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
   
   ```javascript
 
+     // 直接写在全局下的代码，GLOBAL_OBJECT为window对象或global对象
      var GLOBAL_OBJECT = this;
 
      var name = 'liyanfeng';
@@ -30,7 +31,9 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
      
    
   ```
+  上述代码中，name和age都是全局变量，但是为什么name不能被删除，而age能被删除呢？
 
+  
 
 
 
