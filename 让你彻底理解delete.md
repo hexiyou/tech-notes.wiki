@@ -24,9 +24,9 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
  
      GLOBAL_OBJECT.age = 26;
 
-     delete age; // true
+     delete GLOBAL_OBJECT.age; // true
 
-     console.log(age); // undefined
+     console.log(GLOBAL_OBJECT.age); // undefined
      
    
   ```
