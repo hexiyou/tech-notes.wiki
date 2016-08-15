@@ -3,7 +3,7 @@ delete在javascript中太复杂了，与其相关的知识就有：可执行代�
 下面我就系统地梳理一下delete相关的知识，希望你看完这篇文章能够彻底理解delete。
 
 
-### 什么是delete
+# 一、什么是delete
 
   delete是javascript中的一个关键字，同时也跟typeof、void一样是运算符，其返回值为Boolean类型。
   
