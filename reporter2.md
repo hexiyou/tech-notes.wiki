@@ -51,7 +51,7 @@ IE8下可以上报0，3
                      return ret;
                  }
                  for (prop in data) {
-                     ret += prop + "=" + data[prop] + "&";
+                     ret += prop + '=' + data[prop] + '&';
                  }
                  return ret;
              };
@@ -60,8 +60,8 @@ IE8下可以上报0，3
          // 在firefox 25下的URL地址总长度可以达到:7530，超过该长度会访问错误；
          // 在chrome 29.0.1547.62 的最大总长度达到:7675，超过该长度会访问错误；
          // var callbackParamValue = '_cb__' + Math.floor(Math.random() * 10000);
-         var url = opts.url;
-         var param = prop2prame(data);
+         // var url = '//120.27.45.36:3003/error_reciver?' + prop2prame(data);
+         // var param = prop2prame(data);
          // console.log(param);
          // b=_cb__4553
          // 原来key是c
@@ -69,13 +69,13 @@ IE8下可以上报0，3
          // 在server端拿到的c为["9","_cb__4553"]
          // 导致insert到数据库中报语法错误
          // param = param.concat('b').concat('=').concat(callbackParamValue);
-         if ( url.indexOf('?') == -1 ) {
-             param = '?' + param;
-         } else {
-             param = '&' + param;
-         }
+         // if ( url.indexOf('?') == -1 ) {
+             // param = '?' + param;
+         // } else {
+             // param = '&' + param;
+         // }
 
-         var doJSONP = function(src) {
+         (function(src) {
              var __script__ = document.createElement('script');
              __script__.type = 'text/javascript';
              __script__.src = src;
@@ -85,15 +85,11 @@ IE8下可以上报0，3
              }
              document.body.appendChild(__script__);
 
-             var timeout = opts.timeout || 8000;
-
-             if ( timeout > 0 ) {
-                 setTimeout(function() {
-                     removeChild(__script__);
-                 }, timeout)
-             }
-         }
-         doJSONP(opts.url + param);
+             // 默认超时时间为9秒
+             setTimeout(function() {
+                 removeChild(__script__);
+             }, 9000);
+         })( '//120.27.45.36:3003/error_reciver?' + prop2prame(data) );
      }
 
      function removeChild(node){
@@ -135,10 +131,11 @@ IE8下可以上报0，3
      (function() {
 
          function errorHook(msg) {
-             var type = typeof msg;
-             var err = {
-                 "t": 1
-             }
+             var type = typeof msg,
+                 err = {
+                    "t": 1
+                 };
+
              if (type === 'string' || type === 'number') {
                  err.m = encode(msg);
              } else if (type === 'object') {
@@ -148,30 +145,23 @@ IE8下可以上报0，3
                  err.c = msg.colno || '';
              }
              // console.log('触发主动上报error' + JSON.stringify(err));
-             request({
-                 url: '//120.27.45.36:3003/error_reciver',
-                 data: err
-             });
+             request({ data: err });
          }
 
          function warnHook(msg) {
-             var warn = {
-                 "t": 2,
-                 "m": encode(msg)
-             }
              // console.log('触发主动上报warn' + JSON.stringify(warn));
              // request({url:'//120.27.45.36:3003/error_reciver', data:JSON.stringify({type:'warn',message: msg})};
-             request({
-                 url: '//120.27.45.36:3003/error_reciver',
-                 data: warn
-             });
+             request({data: {
+                 "t": 2,
+                 "m": encode(msg)
+             }});
          }
 
          var console = window.console;
 
          if (console) {
-             var oError = console.error;
-             var oWarn = console.warn;
+             var oError = console.error,
+                 oWarn = console.warn;
              if (isFunctionOrObject(oError)) {
                  console.error = function(msg) {
                      try {
@@ -236,10 +226,7 @@ IE8下可以上报0，3
          // console.log('应该上报一次，代码执行异常类型。信息：', JSON.stringify(error));
          // e.preventDefault(); // 不报错
          if(error){
-            request({
-                 url: '//120.27.45.36:3003/error_reciver',
-                 data: error
-            });
+            request({ data: error });
          }
      });
 
@@ -255,16 +242,11 @@ IE8下可以上报0，3
          // console.log('应该上报一次，图片挂了。信息：', JSON.stringify(brokens));
          // 图片挂了 type: 3
          if(brokens.length > 0 ){
-            var error = {
+             request({ data: {
                 t:3,
                 m: encode(brokens.join(','))
-             };
-             request({
-                 url: '//120.27.45.36:3003/error_reciver',
-                 data: error
-             });
+             }});
          }
      });
  }(window));
-
 ```
