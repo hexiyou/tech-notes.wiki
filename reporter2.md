@@ -89,7 +89,7 @@ IE8下可以上报0，3
              setTimeout(function() {
                  removeChild(__script__);
              }, 9000);
-         })( '//120.27.45.36:3003/error_reciver?' + prop2prame(data) );
+         })( '//x.x.x.x:3003/error_reciver?' + prop2prame(data) );
      }
 
      function removeChild(node){
