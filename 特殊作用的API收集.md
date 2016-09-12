@@ -12,6 +12,8 @@
 
   兼容性：无兼容性问题，所有浏览器都支持。IE4.0+支持
 
+对于行内元素，元素内部的每一行都会有一个边框；对于块级元素，如果里面没有其他元素，一整块元素只有一个边框
+
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/getClientRects](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/getClientRects)
 
 ### 3. DOMNodeRemoved
