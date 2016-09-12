@@ -14,7 +14,7 @@
 
 
 
-5. `new Image()`和`document.createElement('img')`创建的Node都可用`onload`
+5. `new Image()`和`document.createElement('img')`创建的Node都可用`onload`和`onerror`
 
 
 
