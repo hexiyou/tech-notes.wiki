@@ -14,11 +14,14 @@
 
 
 
-5. 如果一张图已经下载好了，通过 `new Image()`和`document.createElement('img')`新创建了一个img Node，src为已经下载好了的图片，则这个图片不会再次下载！！！
+5. `new Image()`和`document.createElement('img')`创建的Node都可用`onload`
 
 
 
-6. 判断img Node是否borken
+6. 如果一张图已经下载好了，通过 `new Image()`和`document.createElement('img')`新创建了一个img Node，src为已经下载好了的图片，则这个图片不会再次下载！！！
+
+
+7. 判断img Node是否borken
 
 
 
@@ -46,3 +49,75 @@ window.addEventListener('load', function(){
 	
 }, false);
 ```
+
+
+上述结论的测试case
+
+```html
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>图片</title>
+<style>html,body{font-size: 100px;}</style>
+</head>
+<body>
+<img src="http://a.diaox2.com/cms/sites/default/files/20160908/goodthing/AAA.jpg" height="200rem">
+<button id="btn1">下载同一张图片(Image)</button>
+<button id="btn2">下载另一张图片(Image)</button>
+<button id="btn3">下载同一张图片(img)</button>
+<button id="btn4">下载另一张图片(img)</button>
+<script>
+    btn1.onclick = function(){
+        var image = new Image();
+        image.src = "http://a.diaox2.com/cms/sites/default/files/20160908/goodthing/AAA.jpg";
+        var text = this.textContent;
+        console.log(text + ' ' + image.nodeName);
+        document.body.appendChild(image);
+        image.onload = function(e){
+            console.log(e.type);
+            console.log(text + ' success');
+        }
+    }
+
+    btn2.onclick = function(){
+        var image = new Image();
+        image.src = "http://a.diaox2.com/cms/sites/default/files/20160903/firstpage/7375banner.jpg";
+        var text = this.textContent;
+        console.log(text + ' ' + image.nodeName);
+        document.body.appendChild(image);
+        image.onload = function(e){
+            console.log(e.type);
+           console.log(text + ' success');
+        }
+    }
+
+    btn3.onclick = function(){
+        var img = document.createElement('img');
+        img.src = "http://a.diaox2.com/cms/sites/default/files/20160908/goodthing/AAA.jpg";
+        var text = this.textContent;
+        console.log(text + ' ' + img.nodeName);
+        document.body.appendChild(img);
+        img.onload = function(e){
+            console.log(e.type);
+           console.log(text + ' success');
+        }
+    }
+
+    btn4.onclick = function(){
+        var img = document.createElement('img');
+        img.src = "http://a.diaox2.com/cms/sites/default/files/20160903/firstpage/7375banner.jpg";
+        var text = this.textContent;
+        console.log(text + ' ' + img.nodeName);
+        document.body.appendChild(img);
+        img.onload = function(e){
+            console.log(e.type);
+           console.log(text + ' success');
+        }
+    }
+</script>
+</body>
+</html>
+```
+
+
