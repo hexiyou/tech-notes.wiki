@@ -200,3 +200,12 @@ Firefox 47+（PC、Mobile）
 ### 10 document.head
 
 兼容性：IE9+
+
+
+### 11 ownerDocument
+
+Node.ownerDocument 只读属性会返回当前节点的顶层的 document 对象。
+
+兼容性：IE6+
+
+[https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性)
