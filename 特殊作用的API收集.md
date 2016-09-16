@@ -211,3 +211,20 @@ Node.ownerDocument 只读属性会返回当前节点的顶层的 document 对象
 兼容性：IE6+
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性)
+
+### insertAdjacentHTML
+
+insertAdjacentHTML() 将指定的文本解析为 HTML 或 XML，然后将结果节点插入到 DOM 树中的指定位置处。该方法不会重新解析调用该方法的元素，因此不会影响到元素内已存在的元素节点。从而可以避免额外的解析操作，比直接使用 innerHTML 方法要快。
+
+兼容性：无（IE4+）
+
+```javascript
+// <div id="one">one</div> 
+var d1 = document.getElementById('one'); 
+d1.insertAdjacentHTML('afterend', '<div id="two">two</div>');
+
+// 此时，新结构变成：
+// <div id="one">one</div><div id="two">two</div>
+```
+
+[https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML)
