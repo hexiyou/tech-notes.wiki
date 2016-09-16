@@ -199,12 +199,12 @@ Firefox 47+（PC、Mobile）
 
 [http://www.tuicool.com/articles/InMnEnI](http://www.tuicool.com/articles/InMnEnI)
 
-### 10 document.head
+### 10. document.head
 
 兼容性：IE9+
 
 
-### 11 ownerDocument
+### 11. ownerDocument
 
 Node.ownerDocument 只读属性会返回当前节点的顶层的 document 对象。
 
@@ -212,7 +212,7 @@ Node.ownerDocument 只读属性会返回当前节点的顶层的 document 对象
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性](https://developer.mozilla.org/zh-CN/docs/Web/API/Node/ownerDocument#浏览器兼容性)
 
-### insertAdjacentHTML
+### 12. element.insertAdjacentHTML
 
 insertAdjacentHTML() 将指定的文本解析为 HTML 或 XML，然后将结果节点插入到 DOM 树中的指定位置处。该方法不会重新解析调用该方法的元素，因此不会影响到元素内已存在的元素节点。从而可以避免额外的解析操作，比直接使用 innerHTML 方法要快。
 
