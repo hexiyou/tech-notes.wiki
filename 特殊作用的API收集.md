@@ -228,3 +228,5 @@ d1.insertAdjacentHTML('afterend', '<div id="two">two</div>');
 ```
 
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML)
+
+[http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom](http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom)
