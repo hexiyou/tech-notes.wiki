@@ -248,6 +248,8 @@ foo
   第二个参数只能是`Element`实例，不能是文档碎片，如果有这样的限制的话，应用的范围不算大。
 
   兼容性：IE8+肯定支持，Firefox不支持。
+
+[http://quirksmode.org/dom/html/](http://quirksmode.org/dom/html/)
  
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility)
 
