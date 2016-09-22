@@ -227,6 +227,20 @@ d1.insertAdjacentHTML('afterend', '<div id="two">two</div>');
 // <div id="one">one</div><div id="two">two</div>
 ```
 
+```html
+<!-- beforebegin -->
+<p>
+<!-- afterbegin -->
+foo
+<!-- beforeend -->
+</p>
+<!-- afterend -->
+```
+
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentHTML)
 
 [http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom](http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom)
+
+13. element.insertAdjacentElement
+
+  把element插入到指定的位置。类似于`insertAdjacentHTML`
