@@ -241,6 +241,6 @@ foo
 
 [http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom](http://stackoverflow.com/questions/7327056/appending-html-string-to-the-dom)
 
-13. element.insertAdjacentElement
+### 13. element.insertAdjacentElement
 
   把element插入到指定的位置。类似于`insertAdjacentHTML`
