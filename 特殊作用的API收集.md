@@ -174,8 +174,11 @@ img2.naturalHeight // 188px
 img2.width // 200px
 img2.width // 150px
 ```
-[http://www.w3schools.com/jsref/prop_img_naturalwidth.asp](http://www.w3schools.com/jsref/prop_img_naturalwidth.asp)
+
 兼容性：IE9+支持
+
+[http://www.w3schools.com/jsref/prop_img_naturalwidth.asp](http://www.w3schools.com/jsref/prop_img_naturalwidth.asp)
+
 
 ### 9. document.activeElement
 
