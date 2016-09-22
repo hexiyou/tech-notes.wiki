@@ -246,6 +246,8 @@ foo
   把element插入到指定的位置。类似于`insertAdjacentHTML`
 
   第二个参数只能是`Element`实例，不能是文档碎片，如果有这样的限制的话，应用的范围不算大。
+
+  兼容性：IE8+肯定支持，Firefox不支持。
  
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility)
 
