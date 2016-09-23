@@ -174,7 +174,7 @@ var object = {};
                 return this._age;
             },
             set: function(age){
-                console.log('[[put]]触发');
+                console.log("[[put]]触发");
                 this._age = age;
             },
             enumerable: true,
