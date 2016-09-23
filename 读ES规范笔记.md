@@ -146,8 +146,8 @@ this 绑定	指定该执行环境内的 ECMA 脚本代码中 this 关键字所�
 
 规范描述：
 
-> 从[[prototype]]对象继承来的命名数据属性（作为子对象的属性可见）是为了[[get]]请求，但无法用户[[put]]请求
-  命名访问器属性会把[[get]]和[[put]]都继承
+> 从`[[prototype]]`对象继承来的命名数据属性（作为子对象的属性可见）是为了`[[get]]`请求，但无法用户`[[put]]`请求
+  命名访问器属性会把`[[get]]`和`[[put]]`都继承
 
 解读：
 
@@ -157,7 +157,9 @@ this 绑定	指定该执行环境内的 ECMA 脚本代码中 this 关键字所�
  
 
 代码验证：
+
 ```javascript
+
 var object = {};
     var obj = Object.create(object);
     Object.defineProperties(object,{
