@@ -141,3 +141,63 @@ this 绑定	指定该执行环境内的 ECMA 脚本代码中 this 关键字所�
 在本标准中，通常情况下，只有正在运行的执行环境（执行环境栈里的最顶层对象）会被算法直接修改。因此当遇到“词法环境组件”、“变量环境组件”、“this 绑定组件”这三个术语时，指的是正在运行的执行环境的对应组件。
 
 执行环境是一个纯粹的标准机制，并不代表任何 ECMA 脚本实现的工件。在 ECMA 脚本程序中是不可能访问到执行环境的。
+
+# 六、测试数据属性和访问器属性的一个容易让人忽略的不同点
+
+规范描述：
+
+> 从[[prototype]]对象继承来的命名数据属性（作为子对象的属性可见）是为了[[get]]请求，但无法用户[[put]]请求
+  命名访问器属性会把[[get]]和[[put]]都继承
+
+解读：
+
+> 这都规范的意思是：如果是数据属性，那么给对象赋值的话，会赋值到对象本身，而不会赋值到对象的原型链上的同名属性上去
+ 
+  如果是访问器属性，那么给对象赋值的话，会调用原型链上的set方法
+ 
+
+代码验证：
+```javascript
+var object = {};
+    var obj = Object.create(object);
+    Object.defineProperties(object,{
+        name: {
+                value: '李彦峰',
+                writable: true,
+                enumerable: true,
+                configurable: true
+        },
+        age: {
+            get: function(){
+                return this._age;
+            },
+            set: function(age){
+                console.log('[[put]]触发');
+                this._age = age;
+            },
+            enumerable: true,
+            configurable: true
+        }
+    });
+    console.log(obj);
+
+    console.group('测试数据属性');
+    console.log(Object.getOwnPropertyDescriptor(obj,'name'));
+    console.log(Object.getOwnPropertyDescriptor(object,'name'));
+    console.log(obj.name);
+    obj.name = '李燕山';
+    console.log(obj.name);
+    console.log(obj);
+    console.groupEnd('测试数据属性');
+
+    console.group('测试访问器属性');
+    console.log(Object.getOwnPropertyDescriptor(obj,'age'));
+    console.log(Object.getOwnPropertyDescriptor(object,'age'));
+    console.log(obj.age);
+    // 原来obj对象并没有age属性，给obj的age属性赋值的话
+    // 会调用obj对象的原型对象即object的age访问器属性的set方法
+    obj.age = 26;
+    console.log(obj.age);
+    console.log(obj);
+    console.groupEnd('测试访问器属性');
+```
