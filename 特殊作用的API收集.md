@@ -256,3 +256,14 @@ foo
  
 [https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility](https://developer.mozilla.org/zh-CN/docs/Web/API/Element/insertAdjacentElement#Browser_Compatibility)
 
+### 14. Object.setPropertyOf
+
+相对于比`Object.prototype.__proto__`更好更合适的修改对象原型的方法
+
+兼容性：
+IE11+ 
+FF31+
+Ch34+
+Sa10+
+
+[https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
