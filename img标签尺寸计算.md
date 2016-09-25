@@ -16,7 +16,7 @@ img的尺寸计算，我向来是不太清楚的，这次写一个例子，囊�
 下面是例子：
 ```html
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
     <meta charset="UTF-8">
     <title>测试img标签的尺寸计算规则</title>
