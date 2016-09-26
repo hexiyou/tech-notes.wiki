@@ -11,17 +11,17 @@
 .item:nth-child(1){
   background-color: #6f5499;
   width: 300px;
-  flex-grow: 5
+  flex-grow: 5; // 不起作用，相当于没有设置
 }
 .item:nth-child(2){
   background-color: #0275d8;
   width: 100px;
-  flex-grow: 1;
+  flex-grow: 1; // 不起作用，相当于没有设置
 }
 .item:nth-child(3){
   background-color: #ce4844;
   width: 101px;
-  flex-grow: 1;
+  flex-grow: 1; // 不起作用，相当于没有设置
 }
 ```
 这个例子的计算规则如下：
