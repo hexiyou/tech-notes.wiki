@@ -42,3 +42,16 @@ item2的真实宽度为：100 * 300/501 = 99.800
 item3的真实宽度为：101 * 300/501 = 100.788
 ```
 由上面可知，当item宽度只和大于容器宽度时，各个容器的width属性就相当于比例。
+
+2. item的尺寸可以用flex-basis来设定
+
+`flex-basis`用来设置item在主轴方向的尺寸，
+
+ 如果`flex-direction:row;`，则`flex-basis`相当于`width`
+
+ 如果`flex-direction:column;`，则`flex-basis`相当于`height`
+
+ `width`和`height`能用的单位`flex-basis`一样能用。
+
+
+
