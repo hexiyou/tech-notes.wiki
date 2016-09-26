@@ -27,3 +27,17 @@ html{
    text-rendering: optimizeLegibility;
 }
 ```
+
+### 4. 构造一个正方形元素
+
+```css
+li{
+  height: auto;
+}
+li:before{
+  content: '';
+  float: left;
+  padding: 100%;
+}
+```
+
