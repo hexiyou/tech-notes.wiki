@@ -1,0 +1,44 @@
+1. 如果子项目都设定了宽度，且宽度相加大于父容器的宽度，则设置`flex-grow`不起作用
+
+   例如：
+```css
+.container {
+  background-color: #eceaec;
+  width:500px;
+  height:400px;
+  display:flex;
+}
+.item:nth-child(1){
+  background-color: #6f5499;
+  width: 300px;
+  flex-grow: 5
+}
+.item:nth-child(2){
+  background-color: #0275d8;
+  width: 100px;
+  flex-grow: 1;
+}
+.item:nth-child(3){
+  background-color: #ce4844;
+  width: 101px;
+  flex-grow: 1;
+}
+```
+这个例子的计算规则如下：
+
+```
+容器总宽度：container.width = 500;
+item1的宽度：item1.width = 300;
+item2的宽度：item2.width = 100;
+item3的宽度：item3.width = 101;
+
+则，item的总宽度：item.totalWidth = item1.width + item2.width + item3.width = 501
+则 item.totalWidth > container.width
+故，flex-grow不再起作用，
+
+则
+item1的真实宽度为：300 * 300/501 = 299.401
+item2的真实宽度为：100 * 300/501 = 99.800
+item3的真实宽度为：101 * 300/501 = 100.788
+```
+由上面可知，当item宽度只和大于容器宽度时，各个容器的width属性就相当于比例。
