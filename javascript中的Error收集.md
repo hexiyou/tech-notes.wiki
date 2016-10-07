@@ -32,6 +32,19 @@
   var a = undefinedVariable; // ReferenceError: undefinedVariable is not defined(…)
 ```
 
+> 2016-10-07更新
+
+  `const`和`let`的出现使得`typeof`操作符不再百分百安全。也会抛出`ReferenceError`
+  这种情况称之为`暂时性死区 (TDZ, Temporal Dead Zone)`
+
+  ```javascript
+    var ret = typeof b;
+    document.write(ret); // Uncaught ReferenceError: b is not defined
+    let b; // const b = xx;
+  ```
+  相关文章：
+  [http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html](http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html)
+
  或访问一个不存在的变量
 
  ```javascript
