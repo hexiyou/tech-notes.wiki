@@ -12,6 +12,16 @@
   var obj = JSON.parse(json); // SyntaxError: Unexpected token ' in JSON at position 1(…)
  ```
 
+ > 2016-10-07更新
+
+  使用`const`定义常量但未初始化，也是`SyntaxError`
+
+ ```javascript
+  var ret = typeof b;
+  document.write(ret);
+  const b;// Uncaught SyntaxError: Missing initializer in const declaration
+ ```
+
 ### 2. TypeError 类型错误。
     
    常发生在访问一个对象不存在的方法或在null/undefined上调用属性和方法（类似于java中的NullPointerException）。
@@ -31,7 +41,11 @@
    ```javascript
   var a = undefinedVariable; // ReferenceError: undefinedVariable is not defined(…)
 ```
+ 或访问一个不存在的变量
 
+ ```javascript
+   console.log(age) // Uncaught ReferenceError: age is not defined(…)
+  ```
 > 2016-10-07更新
 
   `const`和`let`的出现使得`typeof`操作符不再百分百安全。也会抛出`ReferenceError`
@@ -44,12 +58,6 @@
   ```
   相关文章：
   [http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html](http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html)
-
- 或访问一个不存在的变量
-
- ```javascript
-   console.log(age) // Uncaught ReferenceError: age is not defined(…)
-  ```
 
 ### 4. URIError URI错误。
 
