@@ -53,6 +53,12 @@ item3的真实宽度为：101 * 300/501 = 100.788
 
  `width`和`height`能用的单位`flex-basis`一样能用。
 
+  假设主轴是水平方向，
+
+  如果同时指定flex-basis和width且值都不是auto，则听flex-basis的；
+
+  如果两者同时指定，且有值是auto，则听另一个非auto的值，哪怕另外一个值为0；
+
 ### 3. 默认值
 ```
 flex-grow的默认值是0
@@ -66,19 +72,59 @@ flex:none; -> flex: 0 0 auto;
 由于flex-shrink的默认值为1，所以当items.totalWidth超过container.width时，并不会超出。
 ```
 
-### 4. flex-grow、flex-shrink、flex-basis
+### 4. flex-grow、flex-shrink
 
 当items.totalWidth < container.width 时，item's flex-grow按照其值瓜分剩下的空间；
 
 当items.totalWidth > container.width 是，item's flex-shrink按照其值缩小多出的部分，使父容器正好包含所有的items；
 
-flex-basis 如果主轴是水平方向，则其相当于width，若主轴是垂直方向，则其想当于height，
+### 5. 一个例子看flex-basis
 
-假设主轴是水平方向，
+遇到一个奇怪的例子：
 
-如果同时指定flex-basis和width且值都不是auto，则听flex-basis的；
+```html
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<style>
+.container{
+    width: 600px;
+    height: 400px;
+    background-color: aliceblue;
+    color:#fff;
+    font-size: 20px;
+    display: flex;
+}
 
-如果两者同时指定，且有值是auto，则听另一个非auto的值；
+.one{
+    background-color: red;
+    flex:1; 
+}
+
+.two{
+    background-color: green;
+    flex-grow: 1;
+}
+</style>
+</head>
+<body>
+ <div class="container">
+     <div class="one">壹</div>
+     <div class="two">贰</div>
+ </div>          
+</body>
+</html>
+```
+上面这个例子中，
+
+`.one`的`flex`值为1，相当于`flex: 1 1 0;`，那么有`flex-basis: 0`，而
+`.two`的`flex`相当于`flex:1 1 auto;`，此时有`flex-basis: auto`，
+
+那么问题来了，`flex-basis`的值是0和auto，有什么区别呢？
+
+上面的例子中`.one`最终计算出来的`width: 290px`，`.two`最终计算出来的`width: 310px`，并不是我原来认为的都是`300px`，问题出在哪儿呢？
+
 
 
 
