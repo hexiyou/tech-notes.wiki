@@ -127,7 +127,7 @@ flex:none; -> flex: 0 0 auto;
 
 先看`.one`，由于`flex-basis: 0`，则其初始分得的`width`就是0，
 然后`.two`，他的`flex-basis`为`auto`，那么`.two`的初始`width`，应该正好容纳下它的内容为止，
-由于`font-size: 20px`，那么`.two`的初始`width`就是`20px`（正好容下字体**贰**），
+由于`font-size: 20px`，那么`.two`的初始`width`就是`20px`（正好容下汉字“贰”），
 
 下面进行计算：
 
