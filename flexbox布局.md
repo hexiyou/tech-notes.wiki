@@ -55,8 +55,8 @@ item3的真实宽度为：101 * 300/501 = 100.788
 
 ### 3. 默认值
 ```
-flex-shrink的默认值是1
 flex-grow的默认值是0
+flex-shrink的默认值是1
 flex-basis的默认值是auto
 
 flex:1;    -> flex: 1 1 0; -> flex-grow:1; flex-shrink:1; flex-basis:0;
