@@ -136,7 +136,7 @@ container.width = 600;
 items.totalWidth = 0 + 20 = 20;
 remining space = container.width - items.totalWidth = 600 - 20 = 580;
 flex-grow total value = 1 + 1 = 2;
-one flex-grow size = 580 / 2 = 190;
+one flex-grow size = 580 / 2 = 290;
 one.width = 0  + 1 * 290 = 290;
 two.width = 20 + 1 * 290 = 310;
 
