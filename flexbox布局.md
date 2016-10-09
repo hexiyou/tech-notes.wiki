@@ -53,5 +53,12 @@ item3的真实宽度为：101 * 300/501 = 100.788
 
  `width`和`height`能用的单位`flex-basis`一样能用。
 
+### 3. 默认值
+```
+flex-shrink的默认值是1
+flex-grow的默认值是0
+
+flex:1; -> flex: 1 1 auto; -> flex-grow:1; flex-shrink:1; flex-basis:auto;
+```
 
 
