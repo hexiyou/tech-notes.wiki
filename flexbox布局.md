@@ -57,8 +57,11 @@ item3的真实宽度为：101 * 300/501 = 100.788
 ```
 flex-shrink的默认值是1
 flex-grow的默认值是0
+flex-basis的默认值是auto
 
-flex:1; -> flex: 1 1 auto; -> flex-grow:1; flex-shrink:1; flex-basis:auto;
+flex:1;    -> flex: 1 1 0; -> flex-grow:1; flex-shrink:1; flex-basis:0;
+flex:auto; -> flex: 1 1 auto;
+flex:none; -> flex: 0 0 auto;
 
 由于flex-shrink的默认值为1，所以当items.totalWidth超过container.width时，并不会超出。
 ```
