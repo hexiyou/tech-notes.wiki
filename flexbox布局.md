@@ -59,6 +59,8 @@ flex-shrink的默认值是1
 flex-grow的默认值是0
 
 flex:1; -> flex: 1 1 auto; -> flex-grow:1; flex-shrink:1; flex-basis:auto;
+
+由于flex-shrink的默认值为1，所以当items.totalWidth超过container.width时，并不会超出。
 ```
 
 
