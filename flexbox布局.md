@@ -63,4 +63,19 @@ flex:1; -> flex: 1 1 auto; -> flex-grow:1; flex-shrink:1; flex-basis:auto;
 由于flex-shrink的默认值为1，所以当items.totalWidth超过container.width时，并不会超出。
 ```
 
+### 4. flex-grow、flex-shrink、flex-basis
+
+当items.totalWidth < container.width 时，item's flex-grow按照其值瓜分剩下的空间；
+
+当items.totalWidth > container.width 是，item's flex-shrink按照其值缩小多出的部分，使父容器正好包含所有的items；
+
+flex-basis 如果主轴是水平方向，则其相当于width，若主轴是垂直方向，则其想当于height，
+
+假设主轴是水平方向，
+
+如果同时指定flex-basis和width且值都不是auto，则听flex-basis的；
+
+如果两者同时指定，且有值是auto，则听另一个非auto的值；
+
+
 
