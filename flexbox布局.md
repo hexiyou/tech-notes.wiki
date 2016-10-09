@@ -137,10 +137,42 @@ items.totalWidth = 0 + 20 = 20;
 remining space = container.width - items.totalWidth = 600 - 20 = 580;
 flex-grow total value = 1 + 1 = 2;
 one flex-grow size = 580 / 2 = 290;
+
 one.width = 0  + 1 * 290 = 290;
 two.width = 20 + 1 * 290 = 310;
 
 ```
 
+下面我们改一下：
+```css
+.two{
+    background-color: green;
+    flex-grow: 1;
+    flex-basis: 50px;
+}
+/*或*/
+.two{
+    /* 
+      由于 flex-basis 没有设置，故其值为默认值，即auto。然后设置了width:50px;
+      根据规则可知，两者都存在的话，听值不为auto的。此种情况下，听width的。
+    */
+    background-color: green;
+    flex-grow: 1;
+    width: 50px;
+}
+```
+
+根据公式进行计算：
+
+```
+container.width = 600;
+items.totalWidth = 0 + 50 = 50;
+remining space = container.width - items.totalWidth = 600 - 50 = 550;
+flex-grow total value = 1 + 1 = 2;
+one flex-grow size = 550 / 2 = 225;
+
+one.width = 0  + 1 * 225 = 225;
+two.width = 50 + 1 * 225 = 275;
+```
 
 
