@@ -80,7 +80,7 @@ flex:none; -> flex: 0 0 auto;
 
 ### 5. 一个例子看flex-basis
 
-遇到一个奇怪的例子：
+遇到一个容易让人迷惑的例子：
 
 ```html
 <!DOCTYPE html>
@@ -175,4 +175,38 @@ one.width = 0  + 1 * 225 = 225;
 two.width = 50 + 1 * 225 = 275;
 ```
 
+如果改变`.one`的样式：
+
+```css
+.one{
+    background-color: red;
+    flex:1; 
+    flex-basis: 112px; 
+}
+```
+
+根据公式进行计算：
+
+```
+container.width = 600;
+items.totalWidth = 112 + 20 = 132;
+remining space = container.width - items.totalWidth = 600 - 132 = 468;
+flex-grow total value = 1 + 1 = 2;
+one flex-grow size = 468 / 2 = 234;
+
+one.width = 112 + 1 * 234 = 346;
+two.width = 20  + 1 * 234 = 254;
+```
+
+但是如果改成这样：
+
+```css
+.one{
+    background-color: red;
+    flex:1; 
+    width: 112px; 
+}
+```
+
+经过计算，`.one`和`.two`的width分别为`290px`和`310px`，跟没有`width`属性的结果一致。原因是：`flex-basis`和`width`都有值，且值都不为`auto`，所以听`flex-basis`的，而`flex-basis`的值为0，所以计算出来的值就跟`width`不存在一样。
 
