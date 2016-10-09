@@ -123,8 +123,24 @@ flex:none; -> flex: 0 0 auto;
 
 那么问题来了，`flex-basis`的值是0和auto，有什么区别呢？
 
-上面的例子中`.one`最终计算出来的`width: 290px`，`.two`最终计算出来的`width: 310px`，并不是我原来认为的都是`300px`，问题出在哪儿呢？
+上面的例子中`.one`最终计算出来的`width: 290px`，`.two`最终计算出来的`width: 310px`，原来我认为`.one`和`.two`的`flex-grow`值都为1，那么这两者显然应该评分所有剩余空间，计算出来两者都应该为`width: 300px`，但是结果确显然不是，问题出在哪儿呢？
 
+先看`.one`，由于`flex-basis: 0`，则其初始分得的`width`就是0，
+然后`.two`，他的`flex-basis`为`auto`，那么`.two`的初始`width`，应该正好容纳下它的内容为止，
+由于`font-size: 20px`，那么`.two`的初始`width`就是`20px`（正好容下字体**贰**），
+
+下面进行计算：
+
+```
+container.width = 600;
+items.totalWidth = 0 + 20 = 20;
+remining space = container.width - items.totalWidth = 600 - 20 = 580;
+flex-grow total value = 1 + 1 = 2;
+one flex-grow size = 580 / 2 = 190;
+one.width = 0  + 1 * 290 = 290;
+two.width = 20 + 1 * 290 = 310;
+
+```
 
 
 
