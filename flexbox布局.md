@@ -28,9 +28,9 @@
 
 ```
 容器总宽度：container.width = 500;
-item1的宽度：item1.width = 300;
-item2的宽度：item2.width = 100;
-item3的宽度：item3.width = 101;
+item1的宽度：item1.width   = 300;
+item2的宽度：item2.width   = 100;
+item3的宽度：item3.width   = 101;
 
 则，item的总宽度：item.totalWidth = item1.width + item2.width + item3.width = 501
 则 item.totalWidth > container.width
@@ -132,11 +132,11 @@ flex:none; -> flex: 0 0 auto;
 下面进行计算：
 
 ```
-container.width = 600;
-items.totalWidth = 0 + 20 = 20;
-remining space = container.width - items.totalWidth = 600 - 20 = 580;
-flex-grow total value = 1 + 1 = 2;
-one flex-grow size = 580 / 2 = 290;
+container.width          = 600;
+items.totalWidth         = 0 + 20 = 20;
+remining space           = container.width - items.totalWidth = 600 - 20 = 580;
+flex-grow total value    = 1 + 1 = 2;
+one flex-grow size       = 580 / 2 = 290;
 
 one.width = 0  + 1 * 290 = 290;
 two.width = 20 + 1 * 290 = 310;
@@ -165,11 +165,11 @@ two.width = 20 + 1 * 290 = 310;
 根据公式进行计算：
 
 ```
-container.width = 600;
-items.totalWidth = 0 + 50 = 50;
-remining space = container.width - items.totalWidth = 600 - 50 = 550;
-flex-grow total value = 1 + 1 = 2;
-one flex-grow size = 550 / 2 = 225;
+container.width          = 600;
+items.totalWidth         = 0 + 50 = 50;
+remining space           = container.width - items.totalWidth = 600 - 50 = 550;
+flex-grow total value    = 1 + 1 = 2;
+one flex-grow size       = 550 / 2 = 225;
 
 one.width = 0  + 1 * 225 = 225;
 two.width = 50 + 1 * 225 = 275;
@@ -188,11 +188,11 @@ two.width = 50 + 1 * 225 = 275;
 根据公式进行计算：
 
 ```
-container.width = 600;
-items.totalWidth = 112 + 20 = 132;
-remining space = container.width - items.totalWidth = 600 - 132 = 468;
-flex-grow total value = 1 + 1 = 2;
-one flex-grow size = 468 / 2 = 234;
+container.width           = 600;
+items.totalWidth          = 112 + 20 = 132;
+remining space            = container.width - items.totalWidth = 600 - 132 = 468;
+flex-grow total value     = 1 + 1 = 2;
+one flex-grow size        = 468 / 2 = 234;
 
 one.width = 112 + 1 * 234 = 346;
 two.width = 20  + 1 * 234 = 254;
