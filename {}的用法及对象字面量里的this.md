@@ -46,7 +46,7 @@ alert(b); // Uncaught ReferenceError: b is not defined
 ```
 > 如果 {} 作为一个对象字面量的话，内部的语句只能是 key:value, 不能出现其他符号，否则报错 Uncaught SyntaxError: Unexpected token x。这就是使用eval来解析json字符串时，需要加上()的原因，不加的话，会把{}当作代码块，而代码块中不能出现  key:value,  这种代码
 
-如果想要作为一个对象且可以在内部使用所有语句，可以参考 function 技巧中的 new function(){} 的使用
+如果想要作为一个对象且可以在内部使用所有语句，可以参考 [function应用技巧](https://github.com/pod4g/tool/wiki/function%E5%BA%94%E7%94%A8%E6%8A%80%E5%B7%A7)中的 new function(){} 的使用
 
 ### 对象字面量中的this
 
