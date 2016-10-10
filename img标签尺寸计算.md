@@ -11,7 +11,7 @@ img的尺寸计算，我向来是不太清楚的，这次写一个例子，囊�
 7. 如果指定了`height`属性和`style.width`，则图片的宽度为`style.width`，高度为`height`；
 8. 如果**同时**指定了`width`、`height`、`style.width`、`style.height`，则图片的宽高由`style.width`和`style.height`决定；
 
-**一句话总结：浏览器会尽量保持图片不被拉伸，同时优先听通过`css`指定的样式，没有则用`width`和`height`属性作为保险**
+**一句话总结：浏览器会尽量保持图片不被拉伸，同时优先使用通过`css`指定的样式，没有则用`width`和`height`属性作为保险**
 
 下面是例子：
 ```html
