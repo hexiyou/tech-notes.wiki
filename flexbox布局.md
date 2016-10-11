@@ -246,3 +246,7 @@ two.width = 20  + 1 * 234 = 254;
 </body>
 </html>
 ```
+
+### 6. flex对image尺寸的影响
+
+`justify-content: space-around;` 并不会平分容器剩余的空间
