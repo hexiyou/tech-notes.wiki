@@ -210,3 +210,38 @@ two.width = 20  + 1 * 234 = 254;
 
 经过计算，`.one`和`.two`的width分别为`290px`和`310px`，跟没有`width`属性的结果一致。原因是：`flex-basis`和`width`都有值，且值都不为`auto`，所以听`flex-basis`的，而`flex-basis`的值为0，所以计算出来的值就跟`width`不存在一样。
 
+
+### 5. flex对image尺寸的影响
+
+下面的例子中，图片原始尺寸为`400 x 300`，图片所在容器大小为`800 x 700`，
+设置img标签`width: 100%`，根据[图片尺寸计算规则](图片尺寸计算规则)可知，指定了一个css属性，则
+图片不会被拉伸，会根据比例计算另一个属性。但是在这个例子中，图片却被拉伸了。原因在于
+父容器的`align-items: stretch;`，会在侧轴（即图片的height方向）方向拉伸图片以填满整个容器。
+
+```html
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    .container{
+      width: 800px;
+      height: 700px;
+      background-color: aliceblue;
+      display: flex;
+      align-items: flex-start;
+   }
+
+   .container img{
+     width: 100%;
+   }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <img src="http://www.placebacon.net/400/300">
+  </div>
+</body>
+</html>
+```
