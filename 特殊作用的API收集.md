@@ -262,8 +262,21 @@ foo
 
 兼容性：
 IE11+ 
+
 FF31+
+
 Ch34+
+
 Sa10+
 
 [https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Object/setPrototypeOf)
+
+### 15. event.stopImmediatePropagation
+
+阻止当前事件的冒泡行为并且阻止当前事件所在元素上的所有相同类型事件的事件处理函数的继续执行.
+
+兼容性：
+
+IE9+
+
+[https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopImmediatePropagation](https://developer.mozilla.org/zh-CN/docs/Web/API/Event/stopImmediatePropagation)
