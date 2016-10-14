@@ -1,3 +1,5 @@
+[记录一次移动开发的bug](记录一次移动开发的bug)
+
 ### 1. 出现问题的机型：MX4 Pro、Samsung Note4、MotoX Pro
 
     他们的screen.width分别是 1536、1440、1440，pr分别是 4、4、3.5，
