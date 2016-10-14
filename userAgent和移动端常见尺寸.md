@@ -132,26 +132,30 @@ V1_AND_SQ_5.8.0_264_YYB_D QQ/5.8.0.2505 NetType/WIFI WebP/0.3.0
 
  ```
 Mozilla/5.0 (iPhone; CPU iPhone OS 8_3 like Mac OS X) AppleWebKit/600.1.4 
-(KHTML, like Gecko) Mobile/12F70 baiduboxapp/0_1.0.7.6_enohpi_6311_046/3.8_2C2%255enohPi/1099a/AF6531286CBF6D5FC717513FA083D4605709694DBFGLSDFLJFO/1
+(KHTML, like Gecko) Mobile/12F70 baiduboxapp/0_1.0.7.6_enohpi_6311_046/
+3.8_2C2%255enohPi/1099a/AF6531286CBF6D5FC717513FA083D4605709694DBFGLSDFLJFO/1
 ```
 
 ## 20. MotoX Pro 480 1440 pr:3.5 太搞笑了。
 
  ```
 Mozilla/5.0 (Linux;U;Android 5.0.2;zh-cn;Moto X Pro Build/LXG22.67-7.1) AppleWebkit/533.1 
-(KHTML,like Gecko) Version/4.0 MQQBrowser/5.4 TBS/025440 Mobile Safari/533.1 MicroMessenger 6.2.4.53_r843fb8e.600 NetType/WIFI Language/zh_CN
+(KHTML,like Gecko) Version/4.0 MQQBrowser/5.4 TBS/025440 Mobile Safari/533.1 
+MicroMessenger 6.2.4.53_r843fb8e.600 NetType/WIFI Language/zh_CN
 ```
 
 ## 21. Nokia N9
 
  ```
-Mozilla/5.0 (MeeGo; NokiaN9) AppleWebKit/534.13 (KHTML, like Gecko) NokiaBrowser/8.5.0 Mobile Safari/534.13
+Mozilla/5.0 (MeeGo; NokiaN9) AppleWebKit/534.13 
+(KHTML, like Gecko) NokiaBrowser/8.5.0 Mobile Safari/534.13
 ```
 
 ## 22. Nokia Lumia 520
 
 ```
-Mozilla/5.0 (compatible; MSIE 10.0; Windows Phone 8.0; Trident/6.0; IEMobile/10.0; ARM; Touch; NOKIA; Lumia 520)
+Mozilla/5.0 (compatible; MSIE 10.0; Windows Phone 8.0; 
+Trident/6.0; IEMobile/10.0; ARM; Touch; NOKIA; Lumia 520)
 ```
 
 ## 23. 谷歌Nexus4 384x567
@@ -222,7 +226,8 @@ Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11_0) AppleWebKit/537.36
 ### 6. safari 9
 
 ```
-Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11) AppleWebKit/601.1.56 (KHTML, like Gecko) Version/9.0 Safari/601.1.56
+Mozilla/5.0 (Macintosh; Intel Mac OS X 10_11) AppleWebKit/601.1.56 
+(KHTML, like Gecko) Version/9.0 Safari/601.1.56
 ```
 
 ### 7. firefox 41.0.1
@@ -234,7 +239,8 @@ Mozilla/5.0 (Macintosh; Intel Mac OS X 10.11; rv:41.0) Gecko/20100101 Firefox/41
 ### 8. EDGE
 
 ```
-Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.10240
+Mozilla/5.0 (Windows NT 10.0) AppleWebKit/537.36 
+(KHTML, like Gecko) Chrome/42.0.2311.135 Safari/537.36 Edge/12.10240
 ```
 
 ### 9. IE11
