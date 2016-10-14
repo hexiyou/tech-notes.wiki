@@ -2,57 +2,57 @@
 ## 1. ipadMINI 1024x768 pr:1
 
 ```
- Mozilla/5.0 (iPad; CPU OS 4_3_5 like Mac OS X; en-us) AppleWebKit/533.17.9 (KHTML, like Gecko) Version/5.0.2 
-Mobile/8L1 Safari/6533.18.5
+ Mozilla/5.0 (iPad; CPU OS 4_3_5 like Mac OS X; en-us) AppleWebKit/533.17.9 
+(KHTML, like Gecko) Version/5.0.2 Mobile/8L1 Safari/6533.18.5
 ```
 
 ## 2. ipad 1024x768 pr:2
 
 ```
-Mozilla/5.0 (iPad; CPU OS 7_0 like Mac OS X) AppleWebKit/537.51.1 (KHTML, like Gecko) Version/7.0 
-Mobile/11A465 Safari/9537.53
+Mozilla/5.0 (iPad; CPU OS 7_0 like Mac OS X) AppleWebKit/537.51.1 
+(KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53
 ```
 
 ## 3.  iphone4 320X480 pr:2
 
  ```
-Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_2_1 like Mac OS X; en-us) AppleWebKit/533.17.9 (KHTML, like Gecko) 
-Version/5.0.2 Mobile/8C148 Safari/6533.18.5
+Mozilla/5.0 (iPhone; U; CPU iPhone OS 4_2_1 like Mac OS X; en-us) 
+AppleWebKit/533.17.9 (KHTML, like Gecko) Version/5.0.2 Mobile/8C148 Safari/6533.18.5
 ```
 
 ## 4.  iphone5 320x568 pr:2
 
  ```
-Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 (KHTML, like Gecko) 
-Version/7.0 Mobile/11A465 Safari/9537.53
+Mozilla/5.0 (iPhone; CPU iPhone OS 7_0 like Mac OS X; en-us) AppleWebKit/537.51.1 
+(KHTML, like Gecko) Version/7.0 Mobile/11A465 Safari/9537.53
 ```
 
 ## 5. iphone6 375x667 pr:2
 
  ```
-Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) 
-Version/8.0 Mobile/12A4345d Safari/600.1.4
+Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 
+(KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4
 ```
 
 ## 6. iphone6p 414x736 pr:3
 
  ```
-Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 (KHTML, like Gecko) 
-Version/8.0 Mobile/12A4345d Safari/600.1.4
+Mozilla/5.0 (iPhone; CPU iPhone OS 8_0 like Mac OS X) AppleWebKit/600.1.3 
+(KHTML, like Gecko) Version/8.0 Mobile/12A4345d Safari/600.1.4
 ```
 
 ## 7.  三星Node3 360x640 pr:3
 
  ```
-Mozilla/5.0 (Linux; U; Android 4.3; en-us; SM-N900T Build/JSS15J) AppleWebKit/534.30 (KHTML, like Gecko) 
-Version/4.0 Mobile Safari/534.30
+Mozilla/5.0 (Linux; U; Android 4.3; en-us; SM-N900T Build/JSS15J) 
+AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30
 ```
 
 ## 8.  三星Node2 360x640
 
  ```
-Mozilla/5.0 (Linux; U; Android 4.1; en-us; GT-N7100 Build/JRO03C) AppleWebKit/534.30 (KHTML, like Gecko) 
-Version/4.0 Mobile Safari/534.30
+Mozilla/5.0 (Linux; U; Android 4.1; en-us; GT-N7100 Build/JRO03C) 
+AppleWebKit/534.30 (KHTML, like Gecko) Version/4.0 Mobile Safari/534.30
 ```
 
 ## 9.  三星S4 360x640
