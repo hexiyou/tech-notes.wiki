@@ -139,9 +139,9 @@ Mozilla/5.0 (iPhone; CPU iPhone OS 8_3 like Mac OS X) AppleWebKit/600.1.4
 ## 20. MotoX Pro 480 1440 pr:3.5 太搞笑了。
 
  ```
-Mozilla/5.0 (Linux;U;Android 5.0.2;zh-cn;Moto X Pro Build/LXG22.67-7.1) AppleWebkit/533.1 
-(KHTML,like Gecko) Version/4.0 MQQBrowser/5.4 TBS/025440 Mobile Safari/533.1 
-MicroMessenger 6.2.4.53_r843fb8e.600 NetType/WIFI Language/zh_CN
+Mozilla/5.0 (Linux;U;Android 5.0.2;zh-cn;Moto X Pro Build/LXG22.67-7.1) 
+AppleWebkit/533.1 (KHTML,like Gecko) Version/4.0 MQQBrowser/5.4 TBS/025440 Mobile 
+Safari/533.1 MicroMessenger 6.2.4.53_r843fb8e.600 NetType/WIFI Language/zh_CN
 ```
 
 ## 21. Nokia N9
