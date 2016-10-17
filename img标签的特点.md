@@ -121,4 +121,4 @@ window.addEventListener('load', function(){
 </html>
 ```
 
-
+8. 做图片懒加载时，img在初始化的时候不要设置src属性，因为即使设置 src='' 浏览器也会尝试加载图片。
