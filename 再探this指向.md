@@ -72,7 +72,7 @@
 
 ***
 
-### 一个面试题
+### 两个面试题
 
 ```javascript
 
@@ -104,7 +104,26 @@ arguments[0]()就跟调用obj[attrName]一样，这时候fn里面的this就指�
 [https://segmentfault.com/q/1010000004867221?_ea=712571](https://segmentfault.com/q/1010000004867221?_ea=712571)
 
 
+```javascript
+function Foo() {
+    getName = function () { alert (1); };
+    return this;
+}
+Foo.getName = function () { alert (2);};
+Foo.prototype.getName = function () { alert (3);};
+var getName = function () { alert (4);};
+function getName() { alert (5);}
 
+//请写出以下输出结果：
+Foo.getName();
+getName();
+Foo().getName();
+getName();
+new Foo.getName();
+new Foo().getName();
+new new Foo().getName();
+```
+[一道常被人轻视的前端JS面试题](http://www.cnblogs.com/xxcanghai/p/5189353.html)
 
 
 
