@@ -43,3 +43,10 @@
   button, html, input {
     font-size: 56px; } }
 ```
+
+
+2016-12-02更新：
+解决这种不连续的情况，可以使用js计算来适配所有的设备！包括未来可能会出现的设备！！
+但是问题在于，当手动拖页面时，不会自动布局，需要刷新一下。
+
+[http://www.cnblogs.com/lyzg/p/4877277.html](http://www.cnblogs.com/lyzg/p/4877277.html)
