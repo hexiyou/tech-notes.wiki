@@ -74,6 +74,16 @@
 <!-- 页面icon。两种方式-->
 <link rel="icon" href="" type="image/x-icon">
 <link rel="shortcut icon" type="image/ico" href="/favicon.ico"/>
+
+<!-- sns 社交标签 begin -->
+<!-- 参考微博API -->
+<meta property="og:type" content="类型" />
+<meta property="og:url" content="URL地址" />
+<meta property="og:title" content="标题" />
+<meta property="og:image" content="图片" />
+<meta property="og:description" content="描述" />
+<!-- sns 社交标签 end -->
+ 
 <title>document</title>
 </head>
 <body>
