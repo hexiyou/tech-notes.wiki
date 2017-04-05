@@ -30,6 +30,8 @@ var twoSum = function(nums, target){
 
 ### 2. 使用hash表，空间换时间
 
+复杂度为：O(n)
+
 ```javascript
 var towSum = function (nums, target){
   var map = new Map()
