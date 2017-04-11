@@ -14,16 +14,19 @@ class ArrayList {
   constructor () {
     this.size = 0
   }
+
   _getValidIndex (index){
     if(index > this.size){
       throw new Error('下标越界')
     }
     return index < 0 ? this.size + index : index
   }
+
   // 线性表是否为空，为空返回true，否则返回false
   isEmpty () {
     return this.size === 0
   }
+
   // 清空线性表
   clear () {
     if(this.isEmpty()){
@@ -35,13 +38,17 @@ class ArrayList {
       this.size--
     }while(this.size)
   }
+
+  // 往后追加元素。类似于数组的push
   add (element) {
     this[this.size++] = element
   }
+
   // 返回index索引处的数据元素
   get (index) {
     return this[this._getValidIndex(index)]
   }
+
   // 寻找element在线性表中的索引
   find (element) {
     let i = 0, n = this.size, item, ret = -1
@@ -72,6 +79,8 @@ class ArrayList {
   }
 }
 
+
+/************************TEST***********************/
 var list = new ArrayList()
 list.add('北')
 list.add('京')
