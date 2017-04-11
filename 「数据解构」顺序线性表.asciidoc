@@ -1,3 +1,4 @@
+```javascript
 /**
  * 线性表：零个或多个数据元素的有限序列
  *  序列即有序列表，说明线性表是有顺序的
@@ -88,3 +89,4 @@ console.log(list.insert(4, '，'))
 console.log(list)
 // console.log(list.insert(6, '！'))
 // console.log(list)
+```
