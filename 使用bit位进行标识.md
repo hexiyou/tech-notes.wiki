@@ -68,13 +68,14 @@ Bit操作都有那些：
 ## 三、MySQL的CRUD例子
 
 ```sql
-SELECT * FROM rd WHERE skill & 1 = 1;   // 选出所有会Java的程序猿
-SELECT * FROM rd WHERE skill & 16 = 16; // 选出所有会CSS的程序猿
-SELECT * FROM rd WHERE skill & 1 = 1 and skill & 16 = 16; // 选出所有即会Java又会CSS的程序猿
+SELECT * FROM rd WHERE skill & 1 = 1;   -- 选出所有会Java的程序猿
+SELECT * FROM rd WHERE skill & 16 = 16; -- 选出所有会CSS的程序猿
+SELECT * FROM rd WHERE skill & 1 = 1 and skill & 16 = 16; -- 选出所有即会Java又会CSS的程序猿
 
-UPDATE rd SET skill = skill | 1 WHERE id = 1;  // 把ID为1的这个程序猿的skill更新为会Java
-UPDATE rd SET skill = skill | 16 WHERE id = 1; // 把ID为1的这个程序猿的skill更新为会CSS
-UPDATE rd SET skill = skill | 196 WHERE id = 1; // 把ID为1的这个程序猿的skill更新为会NodeJS、MySQL、Radis
+UPDATE rd SET skill = skill | 1 WHERE id = 1;  -- 把ID为1的这个程序猿的skill更新为会Java
+UPDATE rd SET skill = skill | 16 WHERE id = 1; -- 把ID为1的这个程序猿的skill更新为会CSS
+UPDATE rd SET skill = skill | 196 WHERE id = 1; -- 把ID为1的这个程序猿的skill更新为会NodeJS、MySQL、Redis
+UPDATE rd SET skill = skill & ~(1<<6) WHERE id = 1; -- 把ID为1这个年老色衰的程序猿的skill更新为不会Redis
 ```
 
 
