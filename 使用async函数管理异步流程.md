@@ -12,6 +12,11 @@
 
 ### 1. 最原始的回调方式
 ```javascript
+/**
+ 点评：这种方式很啰嗦，回调嵌套回调，可读性也不好。
+ 这就是所谓的“回调地域”，好在我们parse的时候，是同步的。
+ 不然还要在parse的回调中调用write
+**/
 
 const read = (file, cb) => {
   fs.readFile(file, 'utf8', (err, url) => {
@@ -53,7 +58,7 @@ read('./url.file', (url) => {
   })
 })
 
-// 点评：这种方式很啰嗦，回调嵌套回调，可读性也不好，这就是所谓的“回调地域”，好在我们parse的时候，是同步的，不然还要在parse的回调中调用write
+
 ```
 
 ### 2. Promise方式
@@ -61,6 +66,13 @@ read('./url.file', (url) => {
 Promise我们使用`bluebird`，为了减少代码我没有使用 `return new Promise` 的方式，而是使用了 `Promise.promisify`的方式，来promise化`readFile/request/writeFile`这三个异步方法
 
 ```javascript
+/**
+ 点评：这种方式相对于刀耕火种的回调函数方式就好了很多.
+ 代码很易读，就跟写文章一样，then这个单词就是*然后*的意思，
+ 我们可以看到代码的意思是：先读取`url.file`这个文件，然后下载，然后解析，然后写入。
+ 流程非常清晰，非常有语义化。
+ 最关键的是，异常处理也变得很方便。
+**/
 
 const read = (file) => Promise.promisify(fs.readFile)(file, 'utf8')
 const download = (url) =>  Promise.promisify(request)(url)
@@ -79,7 +91,7 @@ read('./url.file')
  .then(write)
  .catch(e => console.error(e))
 
-// 点评：这种方式相对于刀耕火种的回调函数方式就好了很多，代码很易读，就跟写文章一样，then这个单词就是*然后*的意思，我们可以看到代码的意思是：先读取`url.file`这个文件，然后下载，然后解析，然后写入。流程非常清晰，非常有语义化。最关键的是，异常处理也变得很方便。
+
 ```
 
 
