@@ -71,14 +71,15 @@ const parse = (json) => {
  return obj
 }
 
-const write = (text, file = './json.file') => Promise.promisify(fs.writeFile)(file, text, 'utf8)
+const write = (text, file = './json.file') => Promise.promisify(fs.writeFile)(file, text, 'utf8')
 
 read('./url.file')
  .then(download)
  .then(parse)
  .then(write)
+ .catch(e => console.error(e))
 
-// 点评：这种方式相对于刀耕火种的回调函数方式就好了很多，代码很易读，就跟写文章一样，then这个单词就是*然后*的意思，我们可以看到代码的意思是：先读取`url.file`这个文件，然后下载，然后解析，然后写入。流程非常清晰，非常有语义化
+// 点评：这种方式相对于刀耕火种的回调函数方式就好了很多，代码很易读，就跟写文章一样，then这个单词就是*然后*的意思，我们可以看到代码的意思是：先读取`url.file`这个文件，然后下载，然后解析，然后写入。流程非常清晰，非常有语义化。最关键的是，异常处理也变得很方便。
 ```
 
 
