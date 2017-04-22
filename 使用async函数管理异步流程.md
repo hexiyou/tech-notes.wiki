@@ -41,7 +41,7 @@ const parse = (json) => {
 }
 
 const write = (text, file = './json.file') => {
-  fs.writeFile(file, text, 'utf8, (err) => {
+  fs.writeFile(file, text, 'utf8', (err) => {
     console.error(err)
   })
 }
