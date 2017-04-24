@@ -1,5 +1,9 @@
 ES6中可以定义静态方法，但是不能直接定义静态属性。
 
+可以使用下列方法来模拟
+
+### 1. 使用静态getter
+
 ```javascript
 
 class VideoModel{
@@ -26,5 +30,30 @@ class VideoModel{
   };
 
 }
-
 ```
+
+### 2. 在类定义完毕之后赋值
+
+```javascript
+class DB {
+ static initPool () {
+   return mysql.createPool(dbConfig)
+ }
+}
+DB.pool = DB.initPool()
+```
+
+### 3. 使用ES7最新的静态属性语法（目前还是草案，但可用babel编译）
+
+```javascript
+ class DB {
+   static pool = DB.initPool()
+   static initPool () {
+     return mysql.createPool(dbConfig)
+   }
+ }
+```
+
+### 4. 上述几种方式的区别
+
+ 第1种方式与第2、3种方式是有区别的，第1种方式，在每次使用`DB.pool`时，getter函数都会执行，而第2、3中则只会在执行一次，大多数情况我们要的是执行一次的效果，java也是执行一次的。
