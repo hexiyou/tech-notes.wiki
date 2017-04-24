@@ -6,30 +6,16 @@ ES6中可以定义静态方法，但是不能直接定义静态属性。
 
 ```javascript
 
-class VideoModel{
- 
-  // 不能像java一样，直接定义静态属性
-  // static client = new OSS({}); // error
-  
-  // 只能通过get方法来模拟静态属性
-  static get client(){
-    return new OSS({});
-  };
+class DB {
+ static get pool () {
+   return DB.initPool()  
+ }
 
-  // 定义静态方法是可以的
-  static getClassName(){
-    return "VideoModel";
-  }
-  
-  getObject(){
-
-     let client = VideoModel.client;
-
-     // do something...    
-
-  };
-
+ static initPool () {
+   return mysql.createPool(dbConfig)
+ }
 }
+
 ```
 
 ### 2. 在类定义完毕之后赋值
