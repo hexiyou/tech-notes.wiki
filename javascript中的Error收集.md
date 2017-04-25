@@ -1,4 +1,6 @@
-## javascript中未捕获的error会阻止掉js代码继续往下执行。但是script标签之间是没有影响的，上一个标签发生error，不会阻止下一个script的执行（行内脚本或引入脚本都是这样的）。
+## 零. JavaScript Error行为对程序的影响
+
+javascript中未捕获的error会阻止掉js代码继续往下执行。但是script标签之间是没有影响的，上一个标签发生error，不会阻止下一个script的执行（行内脚本或引入脚本都是这样的）。
 
 ## 一. SyntaxError 语法错误。
 
@@ -76,7 +78,7 @@
  unescape("%");// %
 ```
 
-### 5. RangeError 用来自定义范围错误。
+## 五. RangeError 用来自定义范围错误。
 
 ```javascript
 var min = 0, max = 400, check = function(num) {
@@ -101,7 +103,7 @@ try {
 }
 ```
 
-## onerror
+## 六. onerror
 
 onerror 能捕获所有的异常
 
