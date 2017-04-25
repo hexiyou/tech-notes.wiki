@@ -1,6 +1,6 @@
 ## javascript中未捕获的error会阻止掉js代码继续往下执行。但是script标签之间是没有影响的，上一个标签发生error，不会阻止下一个script的执行（行内脚本或引入脚本都是这样的）。
 
-### 1. SyntaxError 语法错误。
+## 一. SyntaxError 语法错误。
 
   ```javascript
   var a = { var b = 2; } // SyntaxError
@@ -22,7 +22,7 @@
   const b;// Uncaught SyntaxError: Missing initializer in const declaration
  ```
 
-### 2. TypeError 类型错误。
+## 二. TypeError 类型错误。
     
    常发生在访问一个对象不存在的方法或在null/undefined上调用属性和方法（类似于java中的NullPointerException）。
   
@@ -33,8 +33,14 @@
    var d;
    d.length; // TypeError: Cannot read property 'length' of undefined
    ```
+   > 2017-4-25  更新
+     TypeError: Cannot convert undefined or null to object
+     1. Object.keys(null)
+     2. delete null[0]
 
-### 3. ReferenceError 引用错误。
+   
+
+## 三. ReferenceError 引用错误。
 
    常发生在把一个未声明的变量赋值给另外一个变量
 
@@ -59,7 +65,7 @@
   相关文章：
   [http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html](http://tonghuashuo.github.io/blog/es6-daily-02-let-and-const.html)
 
-### 4. URIError URI错误。
+## 四. URIError URI错误。
 
 ```javascript
  decodeURI("%");// URIError: URI malformed(…)
@@ -93,7 +99,7 @@ try {
 }
 ```
 
-### onerror
+## onerror
 
 onerror 能捕获所有的异常
 
