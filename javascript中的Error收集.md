@@ -33,7 +33,9 @@
    var d;
    d.length; // TypeError: Cannot read property 'length' of undefined
    ```
+
    > 2017-4-25  更新
+
      TypeError: Cannot convert undefined or null to object
      1. Object.keys(null)
      2. delete null[0]
