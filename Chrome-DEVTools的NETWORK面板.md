@@ -38,6 +38,8 @@ Latency是一个资源从`开始发送请求`到接收到该资源的`第一个b
 
 所以，`Latency < Time` 永远成立，**`Time - Latency`的差值就是`资源下载`的时间**。
 
+TTFB (Time To First Byte)，是最初的网络请求被发起到从服务器接收到第一个字节这段时间，它包含了 TCP连接时间，发送HTTP请求时间和获得响应消息第一个字节的时间。
+
 Timeline中有两条垂直线，一条蓝色的线是`DOMContentLoaded`事件触发的时间点，一条红色的线是`load`事件触发的时间点
 
 > 含DNS Lookup 和 Initial connection：
