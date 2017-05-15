@@ -10,7 +10,7 @@ Content：Content is the size of the resource's decoded content
 
 Content是资源在硬盘上的真实大小。
 
-大多数情况下服务器会启用`GZIP`压缩，所以有`size < content`
+大多数情况下服务器会启用`GZIP`压缩，所以有`size < content`，对于文本，压缩率一般大于10倍。
 
 但若是图片或font字体，那么`GZIP`压缩不起作用，此时有`size = content + response header`，所以有`size > content`，可以认为`size - content`等于`response header`
 
