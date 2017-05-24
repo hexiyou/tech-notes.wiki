@@ -42,6 +42,11 @@ javascript中未捕获的error会阻止掉js代码继续往下执行。但是scr
      1. Object.keys(null)
      2. delete null[0]
 
+    > 2017-5-24  更新
+
+     TypeError: Cannot match against 'undefined' or 'null'.
+     1. var {id} = null
+
    
 
 ## 三. ReferenceError 引用错误。
