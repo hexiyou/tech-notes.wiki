@@ -19,7 +19,7 @@
 
 第一个request请求的是show模板，第二个request请求的是share模板
 
-第一个request走上述流程，走到setPageType这异步，把pageType设置为了show
+第一个request走上述流程，走到setPageType这一步，把pageType设置为了show
 
 此时，线程切换到另一个request，然后这个request，走到setPageType这异步，把pageType设置为了share
 
