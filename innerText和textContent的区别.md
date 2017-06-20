@@ -18,4 +18,4 @@ innerHTML:
 ```
 结论：
 1. innerText就是在页面上看到的字符串，相当于选中页面上的文本，复制，粘贴
-2. textContent处理html转义字符，但是忽略格式标签（例如br标签），相当于把格式标签去掉之后，安装innerText处理
+2. textContent处理html转义字符，但是忽略格式标签（例如br标签），相当于把格式标签去掉之后，按照innerText处理
