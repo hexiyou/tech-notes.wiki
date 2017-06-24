@@ -9,6 +9,9 @@ locate后面的pattern如果没有出现通配符，则系统默认在前后加�
 locate还可以使用正则表达式，需要加上`-r`选项，具体的看locate的`man page`
 
 ### 二、加引号和不加引号的区别
+
+详见：https://github.com/pod4g/tool/wiki/linux%E4%B9%8B%E5%91%BD%E4%BB%A4%E5%8A%A0%E5%8D%95%E5%BC%95%E5%8F%B7%E5%92%8C%E4%B8%8D%E5%8A%A0%E7%9A%84%E5%8C%BA%E5%88%AB
+
 假设系统中有如下的文件
 ```base
 /home/work/showd.log
