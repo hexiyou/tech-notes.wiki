@@ -29,7 +29,7 @@ locate show*
 ```
 原因是，shell会对`*`号进行处理，把`*`替换为当前目录下的`showdiff.sh`，所以相当于执行`locate showdiff.sh`
 
-接着我们继续当家目录下执行：
+接着继续执行：
 ```bash
 locate 'show*'
 ```
