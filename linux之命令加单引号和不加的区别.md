@@ -45,3 +45,5 @@ find ~ -name a
 find ~ -name '*'
 ```
 则会列出`a b c d e`5个文件的信息，可见用引号括起来之后，才把`*`号作为通配符使用的
+
+参考：http://confusedday.blogbus.com/logs/6685298.html
