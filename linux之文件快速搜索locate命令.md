@@ -8,7 +8,7 @@ locate后面的pattern如果没有出现通配符，则系统默认在前后加�
 
 locate还可以使用正则表达式，需要加上`-r`选项，具体的看locate的`man page`
 
-### 加引号和不加引号的区别
+### 二、加引号和不加引号的区别
 假设系统中有如下的文件
 ```base
 /home/work/showd.log
