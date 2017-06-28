@@ -12,3 +12,5 @@
 想要一个域名下的所有子目录都可以共享cookie
 
 解决办法为：path设置为`/`即可
+
+http://www.css88.com/archives/4637
