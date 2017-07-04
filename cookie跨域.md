@@ -1,4 +1,4 @@
-1. 不同path的cookie是不能共享的
+### 1. 不同path的cookie是不能共享的
 例如一条cookie信息：
 
 | name   | value   | domain     | path   |expire |
@@ -16,4 +16,4 @@
 1. http://www.css88.com/archives/4637
 2. http://www.cnblogs.com/sueris/p/5674169.html
 
-2. localhost和127.0.0.1的cookie也是跨域的
+### 2. localhost和127.0.0.1的cookie也是跨域的
