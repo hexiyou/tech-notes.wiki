@@ -15,3 +15,5 @@
 
 1. http://www.css88.com/archives/4637
 2. http://www.cnblogs.com/sueris/p/5674169.html
+
+2. localhost和127.0.0.1的cookie也是跨域的
