@@ -63,6 +63,7 @@ bodyParse (req, res, next) {
 
 1. `data`事件的chunk是一个Buffer实例；
 2. `+=` 触发了Buffer实例的`toString`方法；
+3. Buffer的`toString`方法参数默认是`utf8`；
 
 ## 四、参考资料
 
