@@ -69,3 +69,5 @@ bodyParse (req, res, next) {
  1. http://apps.timwhitlock.info/unicode/inspect?s=%EF%BF%BD
  2. https://stackoverflow.com/questions/26580265/nodejs-dealing-with-characters-encoding
  3.  https://www.npmjs.com/package/iconv-lite
+
+记录于：2017-07-06
