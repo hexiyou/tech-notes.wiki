@@ -24,6 +24,8 @@
 
 ## 二、解决办法
 ```javascript
+// 如果不获取charset也是可以的，基本上没问题，默认都是utf8。
+// 但是怕万一上来的数据不是utf8编码的，那就麻烦了，所以干脆处理一下
 const getCharset = req => {
   let charset = ''
   if (!req) return charset
@@ -52,6 +54,7 @@ bodyParse (req, res, next) {
       totalLength += chunk.length
     })
     req.on('end', () => {
+      // 根据Content-Type的charset，来转换。Buffer的toString默认参数就是utf8
       const data = Buffer.concat(chunks, totalLength).toString(charset)
       req.body = data
       next()
