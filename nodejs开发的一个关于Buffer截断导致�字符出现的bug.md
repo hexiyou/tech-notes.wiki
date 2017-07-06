@@ -1,3 +1,4 @@
+## 一、问题的发现与排查
 最近遇到一个很棘手的问题，作者在使用新CMS编辑文章时，点击保存，有很大的概率文章内的某些文字会被`�`替代。
 
 1. 首先怀疑是输入法的问题，输入了某些不被识别的字符，但是我这边用跟编辑们不一样的输入法测试了一下，也是会出现这个问题，所以不大可能是输入法的问题，故排除；
@@ -21,7 +22,7 @@
 ```
 这个问题在于如果数据量足够大，网络比较差，则`data`事件会执行多次，如果截断的文本截断的位置正好不能被识别（即不能被utf8解码），则会出现不识别的字符被`�`代替的问题。原来在我本机上进行测试从来没有发现过这个问题的原因就在于，虽然数据足够大，但是网络很好且是本机，所以`data`事件只会执行一次，就没有截断问题。
 
-## 解决办法
+## 二、解决办法
 ```javascript
 const getCharset = req => {
   let charset = ''
@@ -57,3 +58,14 @@ bodyParse (req, res, next) {
     })
   }
 ```
+
+## 三、一些笔记
+
+1. `data`事件的chunk是一个Buffer实例；
+2. `+=` 触发了Buffer实例的`toString`方法；
+
+## 四、参考资料
+
+ 1. http://apps.timwhitlock.info/unicode/inspect?s=%EF%BF%BD
+ 2. https://stackoverflow.com/questions/26580265/nodejs-dealing-with-characters-encoding
+ 3.  https://www.npmjs.com/package/iconv-lite
