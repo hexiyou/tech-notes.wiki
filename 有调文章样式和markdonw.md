@@ -22,7 +22,7 @@
  6. del, delete                  
     - 含有中划线的文本
 
- 7. em, emphasis            
+ 7. emphasis            
     - 强调，斜体
 
  8. strong                        
@@ -32,7 +32,7 @@
     - 链接，value为点击这个链接要跳转到的url
     - 锚点
 
-10.  img, image                
+10.  image                
      - 图片，value为其图片加载不出来时显示的文字（客户端一般不需要用，在web上用的）
 
 11. sku
