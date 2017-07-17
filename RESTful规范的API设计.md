@@ -1,6 +1,6 @@
 ## 一、HTTP Method
 
- 共有8中Method
+ 共有8种Method
  
   1. GET 向特定的资源发出请求。注意：GET方法不应当被用于产生“副作用”的操作中。 
 
