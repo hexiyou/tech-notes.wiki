@@ -20,7 +20,7 @@ Uniform Resource Location 统一资源定位符
 
 URL由6部分（事实上还可以有其他部分，但是绝大多数人可能一辈子都遇不到这种URL）组成：
 
-1. scheme（该URL使用的协议）
+1. scheme（该URL使用的协议，大小写无关）
 2. host
 3. port（HTTP的默认端口为80，其他各个协议也有相应的默认端口）
 4. path
