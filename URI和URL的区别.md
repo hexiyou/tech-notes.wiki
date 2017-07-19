@@ -17,7 +17,6 @@ Uniform Resource Location 统一资源定位符
 1. http://z.diaox2.com/view/app/show/1
 2. ftp://ftp.lots-o-books.com/pub/complete-price-list.xls
 3. rtsp://www.joes-hardware.com:554/interview/cto_video
-...
 
 URL由6部分（事实上还可以有其他部分，但是绝大多数人可能一辈子都遇不到这种URL）组成：
 
