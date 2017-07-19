@@ -19,7 +19,7 @@ Uniform Resource Location 统一资源定位符
 3. rtsp://www.joes-hardware.com:554/interview/cto_video
 ...
 
-URL由6部分组成：
+URL由6部分（事实上还可以有其他部分，但是绝大多数人可能一辈子都遇不到这种URL）组成：
 
 1. scheme（该URL使用的协议）
 2. host
