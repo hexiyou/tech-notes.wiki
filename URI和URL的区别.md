@@ -27,6 +27,8 @@ URL由6部分（事实上还可以有其他部分，但是绝大多数人可能�
 5. query
 6. hash
 
+上述所谓的“部分”也称之为"组件"
+
 注意：Nodejs中的url模块的parse方法返回的既有host又有hostname，host为带端口的hostname
 
 
