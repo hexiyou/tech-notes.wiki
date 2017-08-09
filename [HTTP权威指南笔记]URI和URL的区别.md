@@ -32,7 +32,9 @@ URL由6部分（事实上还可以有其他部分，但是绝大多数人可能�
 注意：Nodejs中的url模块的parse方法返回的既有host又有hostname，host为带端口的hostname
 
 比如：http://z.diaox2.com:3001/show/?id=1
+
 host：`z.diaox2.com:3001`
+
 hostname: `z.diaox2.com`
 
 
