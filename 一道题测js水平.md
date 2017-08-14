@@ -26,9 +26,9 @@ var child2 = new Child()
 
 child1.a = 11
 child2.a = 12
-parent.show() // 1, [1,2,1], 5 ok
-child1.show() // 11, [1,2,1], 5 ok
-child2.show() // 12, [1,2,1], 5 ok 
+parent.show() // 1, [1,2,1], 5
+child1.show() // 11, [1,2,1], 5
+child2.show() // 12, [1,2,1], 5
 child1.change() // p:b = [1,2,1,11], c1:a = 4, p:c = {demo:4}, c1:a = 5
 child2.change() // p:b = [1,2,1,11,12], c1:a = 5, p:c = {demo:5}, c1:a = 6
 parent.show() // 1, [1,2,1], 6 
