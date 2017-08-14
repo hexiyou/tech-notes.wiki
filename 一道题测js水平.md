@@ -1,16 +1,16 @@
 ```javascript
-function Parent() {
+function Parent () {
     this.a = 1
-    this.b = [1,2,this.a]
+    this.b = [1, 2, this.a]
     this.c = { demo : 5 }
-    this.show = function (){
-        console.log( this.a , this.b , this.c.demo )
+    this.show = function () {
+        console.log(this.a, this.b, this.c.demo)
     }
 }
 
-function Child() {
+function Child () {
     this.a = 2
-    this.change = function(){
+    this.change = function () {
         this.b.push(this.a)
         this.a = this.b.length
         this.c.demo = this.a++
