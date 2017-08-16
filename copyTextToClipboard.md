@@ -179,7 +179,7 @@ function copyTextToClipboard(text, success, error) {
   }
 ```
 
-## 三、两个个库
+## 三、两个库
 
 1. 据说这个库兼容所有主流浏览器，实现方式是老生常谈的flash，我在挑剔的safari试了试，能复制成功。
 
