@@ -163,10 +163,8 @@ person1.show4().call(person2)
 person1.show4.call(person2)()
 ```
 
+
 ```javasctipt
-/**
- * Question 2
- */
 var name = 'window'
 
 function Person (name) {
