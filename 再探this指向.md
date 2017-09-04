@@ -127,6 +127,8 @@ new new Foo().getName();
 
 [运算符优先级](https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Operators/Operator_Precedence)
 
+[从这两套题，重新认识JS的this、作用域、闭包、对象](https://juejin.im/post/59aa71d56fb9a0248d24fae3?utm_source=gold_browser_extension)
+
 ```javascript
 
 var name = 'window'
