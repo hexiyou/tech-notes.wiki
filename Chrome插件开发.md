@@ -1,6 +1,5 @@
 
 
-分别创建几个文件：
 
 * index.html
 * index.css
