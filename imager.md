@@ -9,7 +9,7 @@
 
 这些基础功能需要应用在我们的产品线上，作为前端的基础服务。
 
-目前完成了 **图片全屏查看**
+目前完成了 **图片全屏查看、图片懒加载**
 
 例子：[http://t.diaox2.com/view/test/lyf/profile/](http://t.diaox2.com/view/test/lyf/profile/)
 
