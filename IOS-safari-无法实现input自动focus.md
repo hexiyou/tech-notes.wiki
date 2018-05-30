@@ -1,4 +1,4 @@
-IOS safari下，无法实现`input`、`textarea`、`contenteditable = true`等元素的autofocus（触发这些元素的click事件来达到focus也是行不通的），这是一个IOS的**「安全功能」**而不是 **「bug」**
+IOS safari下，无法实现`input`、`textarea`、`contenteditable = true`等元素的autofocus（触发这些元素的click事件来达到focus也是行不通的），这是一个IOS的「安全功能」而不是「bug」
 
 IOS safari在编程触发focus时，会检查调用栈，如果当前栈元素的的下一个元素，是用户触发的调用，那么focs起作用，否则不起任何作用
 
