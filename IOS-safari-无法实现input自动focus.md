@@ -6,6 +6,7 @@ IOS safari在编程触发focus时，会检查调用栈，如果当前栈元素�
 
 ```html
 <input type="text" autofocus class="input">
+<!-- input/textarea/contenteditable="true" 等可以focus的元素都是一样的，不支持autofocus -->
 <!-- <div contenteditable="true" class="input"></div> -->
 <!-- <textarea class="input"></textarea> -->
 <button class="button">点击focus</button>
