@@ -28,7 +28,7 @@ IOS safari在编程触发focus时，会检查调用栈，如果当前栈元素�
          console.log('button click ...')
          // 起作用，下一个栈元素是onclick，这个调用是用户触发的
          input.focus()
-         // 不起作用，下一个调用站是setTimeout，这个调用时编程方式触发的
+         // 不起作用，下一个调用站是setTimeout，这个调用是编程方式触发的
          // setTimeout(() => {
          //    input.focus()
          // })
