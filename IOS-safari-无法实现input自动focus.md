@@ -40,5 +40,6 @@ IOS safari在编程触发focus时，会检查调用栈，如果当前栈元素�
 
 ## 参考：
 1. https://stackoverflow.com/questions/6287478/mobile-safari-autofocus-text-field
+2. http://www.cnblogs.com/shuiyi/p/5419585.html
 
 > 2018-05-30
