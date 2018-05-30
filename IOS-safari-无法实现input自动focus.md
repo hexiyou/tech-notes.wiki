@@ -39,9 +39,9 @@ IOS safari在编程触发focus时，会检查调用栈，如果当前栈元素�
 ```
 
 ## 参考：
-1. https://stackoverflow.com/questions/6287478/mobile-safari-autofocus-text-field
-2. http://www.cnblogs.com/shuiyi/p/5419585.html
-3. https://juejin.im/entry/59e5b5246fb9a0450406f1e1
+1. https://juejin.im/entry/59e5b5246fb9a0450406f1e1
+2. https://stackoverflow.com/questions/6287478/mobile-safari-autofocus-text-field
+3. http://www.cnblogs.com/shuiyi/p/5419585.html 
 
 在UIWebview下可以设置`keyboardDisplayRequiresUserAction`为`NO`，禁用掉这个限制，所以`Hybrid App`中嵌入的网页可以实现`autofocus`
 
