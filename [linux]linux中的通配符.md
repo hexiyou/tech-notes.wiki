@@ -29,7 +29,7 @@ find /tmp/ -name liyanfeng
 输出：
 
 ```bash
-/tmp/liyanfeng1
+/tmp/liyanfeng
 ```
 只能找到文件`liyanfeng`，是全量匹配，文件名必须一模一样才会输出。
 
