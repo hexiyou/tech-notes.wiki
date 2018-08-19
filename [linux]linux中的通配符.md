@@ -5,17 +5,21 @@ linux中的通配符有3种
 3. []
 
 *: 匹配任意多个任意字符
+
 ?: 匹配1个任意字符
+
 []: 匹配中括号里的字符，是或的关系
 
 在`/tmp/`目录新建如下文件：
 
+```bash
 1. liyanfeng
 2. liyanfeng1
 3. liyanfeng2
 4. liyanfeng2haha
 5. iloveliyanfeng
 6. iloveliyanfenghao
+```
 
 执行：
 ```bash
