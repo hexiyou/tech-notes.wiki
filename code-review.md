@@ -42,7 +42,7 @@
 
 例如下面的代码：
 
-```
+```javascript
 let obj = {name: '云崇', age: 28}
 for (let prop in obj) {
   console.log(`${prop}:${obj[prop]}`)
